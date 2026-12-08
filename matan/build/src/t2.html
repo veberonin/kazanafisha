@@ -1,0 +1,342 @@
+<header class="topic-head">
+  <div class="eyebrow">Тема 2 из 6</div>
+  <h1>Смена порядка интегрирования</h1>
+  <p class="lead">Вторая по частоте задача на контрольной. Дана запись вида $\int\!\mathrm{d}y\int\!\mathrm{d}x$ —
+  переписать её так, чтобы интегрировать в другом порядке. Главный инструмент — рисунок области;
+  главная цель — вытащить «неберущийся» интеграл, например $\int e^{x^2}\mathrm{d}x$.</p>
+  <div class="topic-head__meta">
+    <span class="chip chip--accent">нужно знать: тему 1</span>
+    <span class="chip">время: 45 мин</span>
+    <span class="chip">6 задач с решением</span>
+  </div>
+</header>
+
+<h2>2.1. Зачем это вообще нужно</h2>
+
+<p>Повторный интеграл <b>не зависит</b> от того, в каком порядке интегрировать (теорема Фубини):
+если $f$ непрерывна в $D$, то</p>
+
+<div class="formula formula--accent">
+$$\int\limits_{a}^{b}\mathrm{d}x\int\limits_{y_1(x)}^{y_2(x)} f(x,y)\,\mathrm{d}y
+=\int\limits_{c}^{d}\mathrm{d}y\int\limits_{x_1(y)}^{x_2(y)} f(x,y)\,\mathrm{d}x .$$
+</div>
+
+<p>Правая и левая части — <b>числа, равные друг другу</b>. Но вычислительная сложность разная:
+бывает, что в одном порядке внутренний интеграл берётся в элементарных функциях, а в другом —
+не выражается вообще. Классика: $\int e^{-x^2}\mathrm{d}x$ не берётся, но $\int\!\!\int e^{-x^2}$ по
+подходящей области считается легко, если внутренним сделать интегрирование по $y$.</p>
+
+<div class="note">
+  <div class="note__t">Типовой экзаменационный запрос</div>
+  <p>«Изменить порядок интегрирования в интеграле $\displaystyle\int_0^1\mathrm{d}y\int_y^1 e^{x^2}\mathrm{d}x$».
+  Внутренний интеграл по $x$ от $e^{x^2}$ — «неберущийся». После смены порядка получится
+  $\int_0^1 \mathrm{d}x\int_0^x e^{x^2}\mathrm{d}y=\int_0^1 x e^{x^2}\mathrm{d}x=\frac{e-1}{2}$ — берётся в одну строку.</p>
+</div>
+
+<h2>2.2. Алгоритм смены порядка (пошагово)</h2>
+
+<ol class="steps">
+  <li><b>Выпиши область из старых пределов.</b> Внешние пределы + внутренние пределы читаются как неравенства.
+    Например, $\int_0^1\mathrm{d}y\int_y^{\sqrt{y}}f\,\mathrm{d}x$ означает:
+    $0\le y\le 1$ и $y\le x\le\sqrt{y}$ — это $D$.</li>
+  <li><b>Нарисуй $D$ по этим неравенствам.</b> Внутренние пределы — это две кривые (здесь $x=y$ и $x=\sqrt y$);
+    внешние — границы по другой оси.</li>
+  <li><b>Определи новую «тень»</b>: спроецируй $D$ на ось <b>новой внешней</b> переменной.
+    Получатся новые внешние пределы — числа.</li>
+  <li><b>Проведи новую полосу</b> (перпендикулярно новой внешней оси) и найди точки входа/выхода $D$ —
+    это новые внутренние пределы, выражения через новую внешнюю переменную.</li>
+  <li><b>Проверь область</b>: подставь 1–2 пробные точки из $D$ в новые неравенства, убедись, что они выполняются,
+    и что границы не переставлены местами.</li>
+</ol>
+
+<div class="we">
+  <div class="note__t">Тонкость №1: разбиение</div>
+  <p>Если новая полоса протыкает область более чем одним отрезком — придётся разбить интеграл на сумму.
+  Это <b>нормально</b> и часто встречается; отсутствие разбиения там, где оно нужно, — типичная ошибка.</p>
+</div>
+
+<div class="we">
+  <div class="note__t">Тонкость №2: «выразить» ≠ «переобозначить»</div>
+  <p>Из $y=x^2$ при $x\ge0$ следует $x=\sqrt y$, а не $x=y^2$. Чтобы выразить $x$, надо <b>решить уравнение</b>
+  относительно $x$; просто поменять буквы местами — ошибка.</p>
+</div>
+
+<div class="widget" data-widget="swap">
+  <div class="widget__head">
+    <div>
+      <div class="widget__title">Интерактив: одна область — два описания</div>
+      <div class="widget__hint">Слева старый порядок (вертикальные полосы), справа новый (горизонтальные).</div>
+    </div>
+  </div>
+  <div class="plot-wrap">
+    <div>
+      <div class="limits" style="margin-bottom:6px">$\displaystyle\int_0^1\mathrm{d}x\int_{x}^{\sqrt x} f\,\mathrm{d}y$</div>
+      <div data-plot-a></div>
+    </div>
+    <div>
+      <div class="limits" style="margin-bottom:6px">$\displaystyle\int_0^1\mathrm{d}y\int_{y^2}^{y} f\,\mathrm{d}x$</div>
+      <div data-plot-b></div>
+    </div>
+  </div>
+  <p style="font-size:13.5px;color:#8fa0b7;margin-bottom:0">Тот же самый интеграл. Слева полоса вертикальная:
+  при фиксированном $x$ пределы по $y$ — от $x$ до $\sqrt x$. Справа полоса горизонтальная: при фиксированном $y$
+  пределы по $x$ — от $y^2$ до $y$.</p>
+</div>
+
+<h2>2.3. Разбор: как читать пределы «наоборот»</h2>
+
+<p>Возьмём интеграл $\displaystyle\int_0^1 \mathrm{d}x\int_{x}^{2x} f(x,y)\,\mathrm{d}y$.</p>
+
+<p><b>Шаг 1.</b> Неравенства: $0\le x\le1$, $x\le y\le 2x$. Это треугольник между прямыми $y=x$ и $y=2x$,
+ограниченный по $x$ от $0$ до $1$. Вершины: $(0,0)$, $(1,1)$, $(1,2)$.</p>
+
+<p><b>Шаг 2.</b> Тень на ось $Oy$: минимальное $y$ в области — $0$, максимальное — $2$ (в точке $(1,2)$).
+Значит $y\in[0,2]$.</p>
+
+<p><b>Шаг 3.</b> Горизонтальная полоса при фиксированном $y$: где она входит в треугольник?
+Нужно выразить $x$ из обеих прямых: $y=x\Rightarrow x=y$; $y=2x\Rightarrow x=y/2$.
+При $y\in[0,1]$ полоса идёт от $x=y/2$ (правая из двух? проверим: $y/2&lt;y$) до $x=y$… но при $y>1$ левая граница $y/2$ уже
+выходит за $x=1$ — область кончается вертикалью $x=1$.</p>
+
+<p>Проверяем аккуратно: при $y\in[0,1]$: $x$ меняется от $y/2$ до $y$. При $y\in[1,2]$: от $y/2$ до $1$.
+Значит нужно разбиение:</p>
+
+<div class="formula">
+$$\int_0^1 \mathrm{d}x\int_{x}^{2x} f\,\mathrm{d}y
+=\int_0^1 \mathrm{d}y\int_{y/2}^{y} f\,\mathrm{d}x+\int_1^2 \mathrm{d}y\int_{y/2}^{1} f\,\mathrm{d}x .$$
+</div>
+
+<p>Это тот самый случай «новая полоса протыкает по-разному» — из-за вертикальной границы $x=1$,
+которая в новом порядке становится «изломом».</p>
+
+<h2>2.4. Таблица «кривая → её выражение через другую переменную»</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Кривая</th><th>$y$ через $x$</th><th>$x$ через $y$</th><th>Осторожно</th></tr></thead>
+<tbody>
+<tr><td>$y=x^2$</td><td>$y=x^2$</td><td>$x=\sqrt{y}$ <i>при $x\ge0$</i>, $x=-\sqrt y$ при $x\le0$</td><td>знак корня!</td></tr>
+<tr><td>$y=\sqrt{x}$</td><td>$y=\sqrt x$</td><td>$x=y^2$</td><td>—</td></tr>
+<tr><td>$x+y=1$</td><td>$y=1-x$</td><td>$x=1-y$</td><td>—</td></tr>
+<tr><td>$y=2x$</td><td>$y=2x$</td><td>$x=y/2$</td><td>—</td></tr>
+<tr><td>$x^2+y^2=R^2$</td><td>$y=\pm\sqrt{R^2-x^2}$</td><td>$x=\pm\sqrt{R^2-y^2}$</td><td>две ветви: нужен рисунок</td></tr>
+<tr><td>$y=\ln x$</td><td>$y=\ln x$</td><td>$x=e^{y}$</td><td>область $x>0$</td></tr>
+<tr><td>$y=e^{x}$</td><td>$y=e^x$</td><td>$x=\ln y$</td><td>$y>0$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2.5. Задачи с решениями</h2>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\int_0^1\mathrm{d}y\int_y^1 f(x,y)\,\mathrm{d}x$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Изменить порядок интегрирования.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Область:</b> $0\le y\le1$, $y\le x\le1$ — треугольник с вершинами $(0,0)$, $(1,1)$, $(1,0)$
+    (ниже прямой $y=x$, правее оси $Oy$, левее $x=1$).</p>
+    <p><b>Новые внешние пределы</b> по $x$: $0\le x\le1$.</p>
+    <p><b>Новые внутренние:</b> при фиксированном $x$ вертикаль идёт от $y=0$ (ось) до $y=x$ (прямая):</p>
+    $$\int_0^1\mathrm{d}y\int_y^1 f\,\mathrm{d}x=\int_0^1\mathrm{d}x\int_0^{x} f\,\mathrm{d}y .$$
+    <p><b>Проверка</b> точкой $(\tfrac12,\tfrac14)$: старые неравенства $y=\tfrac14\le x=\tfrac12$ ✓; новые: $0\le\tfrac14\le\tfrac12$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\mathrm{d}x\int_0^{x}f\,\mathrm{d}y$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\int_0^1\mathrm{d}y\int_{y^2}^{y} f(x,y)\,\mathrm{d}x$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Изменить порядок. Область — между параболой и прямой.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Область:</b> $0\le y\le1$, $y^2\le x\le y$. Границы: $x=y^2$ (парабола, «лежит на боку»)
+    и $x=y$ (прямая). Точки пересечения: $y^2=y\Rightarrow y=0,y=1$, точки $(0,0)$ и $(1,1)$.</p>
+    <p><b>Новые внешние:</b> по $x$ область от $0$ до $1$.</p>
+    <p><b>Новые внутренние:</b> при фиксированном $x$ нижняя граница — прямая $y=x$? Смотрим:
+    в старом описании $x\le y$, значит $y\ge x$ — прямая снизу; и $x\ge y^2\Rightarrow y\le\sqrt x$ — парабола сверху.</p>
+    $$\int_0^1\mathrm{d}y\int_{y^2}^{y} f\,\mathrm{d}x=\int_0^1\mathrm{d}x\int_{x}^{\sqrt{x}} f\,\mathrm{d}y .$$
+    <p><b>Проверка</b> точкой $(\tfrac14,\tfrac12)$: старые: $y^2=\tfrac14\le x=\tfrac14\le y=\tfrac12$ ✓;
+    новые: $x=\tfrac14\le y=\tfrac12\le\sqrt{x}=\tfrac12$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\mathrm{d}x\int_x^{\sqrt x}f\,\mathrm{d}y$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Вычислить: $\displaystyle\int_0^1\mathrm{d}y\int_y^1 e^{x^2}\,\mathrm{d}x$</div>
+      <div class="task__src">Классика: «неберущийся» интеграл</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Сначала объяснить, почему напрямую нельзя, потом сменить порядок и посчитать.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Почему напрямую нельзя:</b> $\int e^{x^2}\mathrm{d}x$ не выражается через элементарные функции
+    (это интеграл вероятностей $\operatorname{erfi}$, а не «школьная» функция).</p>
+    <p><b>Область</b> (из задачи 1): $0\le y\le1$, $y\le x\le1$ — треугольник. Меняем порядок:</p>
+    $$\int_0^1\mathrm{d}y\int_y^1 e^{x^2}\mathrm{d}x=\int_0^1\mathrm{d}x\int_0^{x} e^{x^2}\,\mathrm{d}y
+    =\int_0^1 x e^{x^2}\,\mathrm{d}x .$$
+    <p>Внутренний интеграл теперь тривиален: $\int_0^x e^{x^2}\mathrm{d}y=x e^{x^2}$ ($x$ — константа по $y$).</p>
+    <p>Дальше замена $u=x^2,\ \mathrm{d}u=2x\,\mathrm{d}x$:</p>
+    $$\int_0^1 x e^{x^2}\mathrm{d}x=\frac12\int_0^1 e^{u}\mathrm{d}u=\frac12(e^1-e^0)=\frac{e-1}{2}.$$
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\dfrac{e-1}{2}\approx 0{,}859$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Вычислить: $\displaystyle\int_0^1\mathrm{d}x\int_{x}^{1} e^{y^2}\,\mathrm{d}y$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Внутренний интеграл по $y$ «не берётся». Спасает смена порядка.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Почему напрямую нельзя:</b> $\int e^{y^2}\mathrm{d}y$ не выражается через элементарные функции.</p>
+    <p><b>Область:</b> $0\le x\le1$, $x\le y\le1$ — треугольник с вершинами $(0,0),(1,1),(0,1)$.</p>
+    <p><b>Меняем порядок:</b> $0\le y\le1$, при фиксированном $y$ переменная $x$ идёт от $0$ до $y$:</p>
+    $$\int_0^1\mathrm{d}x\int_x^1 e^{y^2}\mathrm{d}y=\int_0^1\mathrm{d}y\int_0^{y} e^{y^2}\mathrm{d}x
+    =\int_0^1 y\,e^{y^2}\,\mathrm{d}y .$$
+    <p>Внутренний интеграл: $e^{y^2}$ не зависит от $x$, поэтому $\int_0^y e^{y^2}\mathrm{d}x=y e^{y^2}$.</p>
+    <p>Замена $u=y^2,\ \mathrm{d}u=2y\,\mathrm{d}y$:</p>
+    $$\int_0^1 y e^{y^2}\mathrm{d}y=\frac12\int_0^1 e^{u}\mathrm{d}u=\frac{e-1}{2}.$$
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\dfrac{e-1}{2}\approx0{,}859$</div>
+    <p><b>Мораль:</b> множитель $y$, появившийся от интегрирования по $x$, — это и есть «спасение»:
+    он нужен для замены $u=y^2$. Поэтому смена порядка работает.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Слить в один: $\displaystyle\int_0^1\mathrm{d}y\int_0^{y} f\,\mathrm{d}x+\int_1^2\mathrm{d}y\int_0^{2-y} f\,\mathrm{d}x$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Два интеграла — одна область. Записать одним интегралом с порядком «сначала $y$».</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Область.</b> При $0\le y\le1$: $0\le x\le y$ — треугольник левее прямой $x=y$.
+    При $1\le y\le2$: $0\le x\le 2-y$ — треугольник левее прямой $x=2-y$.</p>
+    <p>Вместе это треугольник с вершинами $(0,0)$, $(0,2)$, $(1,1)$: слева ограничен осью $Oy$,
+    справа — «крышей» из двух прямых $x=y$ (до $y=1$) и $x=2-y$ (после).</p>
+    <p><b>Новые внешние пределы:</b> по $x$ от $0$ до $1$ (максимум $x=1$ в вершине $(1,1)$).</p>
+    <p><b>Новые внутренние:</b> при фиксированном $x$ нижняя граница — прямая $x=y\Rightarrow y=x$;
+    верхняя — прямая $x=2-y\Rightarrow y=2-x$:</p>
+    $$\int_0^1\mathrm{d}y\int_0^{y} f\,\mathrm{d}x+\int_1^2\mathrm{d}y\int_0^{2-y} f\,\mathrm{d}x
+    =\int_0^1\mathrm{d}x\int_{x}^{2-x} f\,\mathrm{d}y .$$
+    <p><b>Проверка площади:</b> слева $\int_0^1 y\,\mathrm{d}y+\int_1^2(2-y)\mathrm{d}y=\tfrac12+\tfrac12=1$;
+    справа $\int_0^1\big[(2-x)-x\big]\mathrm{d}x=\int_0^1(2-2x)\mathrm{d}x=1$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\mathrm{d}x\int_x^{2-x}f\,\mathrm{d}y$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">$\displaystyle\int_0^1\mathrm{d}x\int_{x}^{\sqrt{2x-x^2}} f(x,y)\,\mathrm{d}y$</div>
+      <div class="task__src">Граница — дуга окружности: меняем порядок</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Изменить порядок интегрирования. Понадобится ли разбиение?</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Что за верхняя граница.</b> $y=\sqrt{2x-x^2}$. Возводим в квадрат: $y^2=2x-x^2\iff x^2-2x+y^2=0
+    \iff (x-1)^2+y^2=1$. Это окружность радиуса 1 с центром $(1,0)$. Так как $y\ge0$, взята её
+    <b>верхняя полуокружность</b>.</p>
+    <p><b>Точки пересечения с прямой $y=x$:</b> $x=\sqrt{2x-x^2}\Rightarrow x^2=2x-x^2\Rightarrow 2x^2=2x\Rightarrow x=0$ или $x=1$.
+    Значит область — между прямой и дугой от $(0,0)$ до $(1,1)$ (своего рода «полумесяц»).</p>
+    <p><b>Меняем порядок.</b> Тень на $Oy$: $0\le y\le1$.
+    Выразим $x$ из уравнения окружности: $(x-1)^2=1-y^2\Rightarrow x=1\pm\sqrt{1-y^2}$.
+    Нам нужна <b>левая</b> ветвь (область левее прямой $x=y$): $x=1-\sqrt{1-y^2}$.
+    Правая граница — прямая $x=y$.</p>
+    $$\int_0^1\mathrm{d}x\int_{x}^{\sqrt{2x-x^2}} f\,\mathrm{d}y
+    =\int_0^1\mathrm{d}y\int_{1-\sqrt{1-y^2}}^{\,y} f\,\mathrm{d}x .$$
+    <p><b>Разбиение не нужно</b>, потому что левая ветвь окружности — график функции от $y$ на всём $[0,1]$.</p>
+    <p><b>Проверка площади:</b> площадь сегмента между дугой и прямой. Считаем в полярных:
+    $\frac{\pi}{4}-\frac12\approx0{,}285$. По новым пределам:
+    $\int_0^1\big[y-1+\sqrt{1-y^2}\big]\mathrm{d}y=\frac12-1+\frac{\pi}{4}=\frac{\pi}{4}-\frac12$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\mathrm{d}y\int_{1-\sqrt{1-y^2}}^{y}f\,\mathrm{d}x$</div>
+  </div>
+</div>
+
+<h2>2.6. Проверь себя</h2>
+
+<div class="quiz">
+  <div class="quiz__q">1. Интеграл $\displaystyle\int_0^1\mathrm{d}x\int_0^{x} f\,\mathrm{d}y$ после смены порядка равен…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">$\displaystyle\int_0^1\mathrm{d}y\int_y^1 f\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$\displaystyle\int_0^1\mathrm{d}y\int_0^y f\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$\displaystyle\int_0^1\mathrm{d}y\int_1^y f\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$\displaystyle\int_0^1\mathrm{d}x\int_y^1 f\,\mathrm{d}x$</button>
+  </div>
+  <div class="quiz__exp">Область $0\le y\le x\le1$ — треугольник ниже $y=x$. При фиксированном $y$ имеем $x\in[y,1]$,
+  а $y\in[0,1]$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">2. Область задана как $0\le y\le 4$, $0\le x\le\sqrt y$. Какие пределы при порядке «сначала $y$»?</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">$0\le x\le 2,\ x^2\le y\le 4$</button>
+    <button class="quiz__opt" data-correct="0">$0\le x\le 4,\ x^2\le y\le 4$</button>
+    <button class="quiz__opt" data-correct="0">$0\le x\le 2,\ 0\le y\le x^2$</button>
+    <button class="quiz__opt" data-correct="0">$0\le x\le 4,\ y\le x^2$</button>
+  </div>
+  <div class="quiz__exp">$x\le\sqrt y\iff x^2\le y$ (при $x\ge0$). Максимум $x=\sqrt4=2$. Значит $0\le x\le2$, $x^2\le y\le4$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">3. Смена порядка — это законно, потому что…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">по теореме Фубини повторные интегралы от непрерывной функции равны при любом порядке</button>
+    <button class="quiz__opt" data-correct="0">двойной интеграл всегда равен произведению двух обычных</button>
+    <button class="quiz__opt" data-correct="0">пределы интегрирования можно тасовать как угодно</button>
+    <button class="quiz__opt" data-correct="0">это следует из формулы Грина</button>
+  </div>
+  <div class="quiz__exp">Фубини: для непрерывной $f$ на «хорошей» области результат не зависит от порядка.
+  Но меняются не «пределы по отдельности», а всё описание области.</div>
+</div>
+
+<button class="btn btn--primary" id="markRead" style="margin-top:10px"></button>

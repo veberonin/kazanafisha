@@ -1,0 +1,358 @@
+<header class="topic-head">
+  <div class="eyebrow">Тема 5 из 6</div>
+  <h1>Тройной интеграл</h1>
+  <p class="lead">Три знака интеграла, три дифференциала, три предела. Здесь главное — не путать «кто за кем»
+  и правильно выбирать систему координат: декартову, цилиндрическую или сферическую.
+  Задачи 4, 5, 10, 12 из твоего списка — как раз про это.</p>
+  <div class="topic-head__meta">
+    <span class="chip chip--accent">нужно знать: темы 1–4</span>
+    <span class="chip">время: 60 мин</span>
+    <span class="chip">8 задач с решениями</span>
+  </div>
+</header>
+
+<h2>5.1. Определение и смысл</h2>
+
+<p>Тройной интеграл — предел сумм по объёму: область $V$ в пространстве режут на кусочки объёмом $\Delta V_i$,
+в каждом берут точку $(\xi_i,\eta_i,\zeta_i)$, складывают $f\cdot\Delta V_i$:</p>
+
+<div class="formula formula--accent">
+$$\iiint\limits_{V} f(x,y,z)\,\mathrm{d}V=\lim_{\lambda\to0}\sum_{i=1}^{n} f(\xi_i,\eta_i,\zeta_i)\,\Delta V_i,
+\qquad \mathrm{d}V=\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z .$$
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Если $f$ равно…</th><th>то интеграл — это…</th></tr></thead>
+<tbody>
+<tr><td>$1$</td><td>объём тела $V$</td></tr>
+<tr><td>плотности $\rho(x,y,z)$</td><td>масса тела</td></tr>
+<tr><td>$x$ (или $y$, $z$)</td><td>статический момент относительно координатной плоскости</td></tr>
+<tr><td>$x^2+y^2$</td><td>момент инерции относительно оси $Oz$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>5.2. Сведение к трём обычным интегралам</h2>
+
+<p>Самый частый случай: тело «правильное» по $z$ — сверху и снизу ограничено поверхностями,
+а проекция на плоскость $Oxy$ — область $D$:</p>
+
+<div class="formula">
+$$V=\{(x,y,z):\ (x,y)\in D,\ \ z_1(x,y)\le z\le z_2(x,y)\},$$
+$$\iiint\limits_{V} f\,\mathrm{d}V=\iint\limits_{D}\left(\ \int\limits_{z_1(x,y)}^{z_2(x,y)} f(x,y,z)\,\mathrm{d}z\right)\mathrm{d}x\,\mathrm{d}y
+=\iint\limits_D \mathrm{d}x\,\mathrm{d}y\int\limits_{z_1}^{z_2} f\,\mathrm{d}z .$$
+</div>
+
+<p>Дальше внешний двойной интеграл расписывается по правилам темы 1. Итого — три знака:</p>
+
+<div class="formula">
+$$\iiint\limits_V f\,\mathrm{d}V=\int\limits_{a}^{b}\mathrm{d}x\int\limits_{y_1(x)}^{y_2(x)}\mathrm{d}y\int\limits_{z_1(x,y)}^{z_2(x,y)} f(x,y,z)\,\mathrm{d}z .$$
+</div>
+
+<div class="we">
+  <div class="note__t">Правило порядка</div>
+  <p>Читаем <b>справа налево</b>: сначала интегрируем по $z$ (внутренний, самый близкий к функции),
+  потом по $y$, потом по $x$. Пределы по $z$ могут зависеть от $x$ и $y$; пределы по $y$ — только от $x$;
+  пределы по $x$ — только числа. Это «матpёшка»: каждый следующий слой может зависеть только от тех переменных,
+  которые ещё «снаружи».</p>
+</div>
+
+<h2>5.3. Три системы координат</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Система</th><th>Замена</th><th>Якобиан (элемент объёма)</th><th>Когда брать</th></tr></thead>
+<tbody>
+<tr><td>Декартова</td><td>$x,y,z$</td><td>$\mathrm{d}V=\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$</td><td>параллелепипед, тетраэдр, призма</td></tr>
+<tr><td>Цилиндрическая</td><td>$x=r\cos\varphi,\ y=r\sin\varphi,\ z=z$</td><td>$\mathrm{d}V=r\,\mathrm{d}z\,\mathrm{d}r\,\mathrm{d}\varphi$</td><td>тело «круглое в плане»: цилиндр, конус, параболоид</td></tr>
+<tr><td>Сферическая</td><td>$x=r\sin\theta\cos\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\theta$</td><td>$\mathrm{d}V=r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$</td><td>шар, часть шара, «сфера»</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Цилиндрические координаты</h3>
+<p>Это полярные координаты в плоскости $Oxy$ плюс обычное $z$. Множитель $r$ — тот же якобиан, что в теме 4
+(по $z$ замена не меняет ничего):</p>
+<div class="formula">
+$$\iiint\limits_V f\,\mathrm{d}V=\int\limits_{\varphi_1}^{\varphi_2}\mathrm{d}\varphi\int\limits_{r_1(\varphi)}^{r_2(\varphi)}r\,\mathrm{d}r\int\limits_{z_1(r,\varphi)}^{z_2(r,\varphi)} f\,\mathrm{d}z .$$
+</div>
+
+<h3>Сферические координаты</h3>
+<p>Здесь $r$ — расстояние от начала координат (не путать с цилиндрическим $r$!), $\theta$ — угол от оси $Oz$
+(широта, $0\le\theta\le\pi$), $\varphi$ — долгота ($0\le\varphi\le2\pi$). Элемент объёма:</p>
+<div class="formula formula--accent">
+$$\mathrm{d}V=r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi .$$
+</div>
+<p>Откуда: $r^2\sin\theta$ — якобиан. Запомни: <b>«$r$ в квадрате на синус тэта»</b>.</p>
+
+<div class="warn">
+  <div class="note__t">Три вещи, которые путают чаще всего</div>
+  <ol style="margin-bottom:0">
+    <li>В цилиндрических $z$ — обычная высота, может быть любой; в сферических $r\ge0$ — расстояние.</li>
+    <li>Угол $\theta$ в сферических откладывается от оси $Oz$, а не от плоскости $Oxy$. Поэтому
+    $z=r\cos\theta$, а не $r\sin\theta$ (в нашей записи).</li>
+    <li>Пределы по $\theta$ для шара: $0\ldots\pi$; для верхней полусферы: $0\ldots\frac\pi2$.</li>
+  </ol>
+</div>
+
+<div class="widget" data-widget="triple">
+  <div class="widget__head">
+    <div>
+      <div class="widget__title">Интерактив: тело и его описание</div>
+      <div class="widget__hint">Переключай тип тела — смотри, как меняются пределы.</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab is-active" data-view="tetra">Тетраэдр (декартовы)</button>
+    <button class="tab" data-view="cyl">Цилиндр (цилиндрические)</button>
+    <button class="tab" data-view="ball">Шар (сферические)</button>
+  </div>
+  <div class="plot-wrap">
+    <div data-plot></div>
+    <div>
+      <div class="limits" data-limits></div>
+      <p style="font-size:13px;color:#7d8ea6;margin-bottom:0">Картинка — проекция тела на плоскость $Oxy$;
+      третья координата задаётся пределами по $z$ (или по $r$ в сферических).</p>
+    </div>
+  </div>
+</div>
+
+<h2>5.4. Задачи с решениями</h2>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\iiint_V xyz\,\mathrm{d}V$ по параллелепипеду $0\le x\le1,\ 0\le y\le2,\ 0\le z\le3$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Все пределы — числа: интеграл распадается на произведение.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Так как пределы — константы и $f$ — произведение функций каждой переменной, интеграл равен произведению:</p>
+    $$I=\int_0^1x\,\mathrm{d}x\cdot\int_0^2y\,\mathrm{d}y\cdot\int_0^3z\,\mathrm{d}z
+    =\frac{1}{2}\cdot\frac{4}{2}\cdot\frac{9}{2}=\frac{1}{2}\cdot2\cdot\frac92=\frac92 .$$
+    <p>Проверим «в лоб»: $\int_0^3xyz\,\mathrm{d}z=xy\cdot\frac92$, затем $\int_0^2\frac92 xy\,\mathrm{d}y=\frac92x\cdot2=9x$,
+    затем $\int_0^1 9x\,\mathrm{d}x=\frac92$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac92=4{,}5$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iiint_V z\,\mathrm{d}V$, $V:\ x\ge0,y\ge0,z\ge0,x+y+z\le1$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Тетраэдр: пределы по $z$ зависят от $x,y$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Пределы:</b> $0\le x\le1$; при фиксированном $x$: $0\le y\le1-x$; при фиксированных $x,y$:
+    $0\le z\le1-x-y$ (из $z\le 1-x-y$).</p>
+    $$I=\int_0^1\mathrm{d}x\int_0^{1-x}\mathrm{d}y\int_0^{1-x-y}z\,\mathrm{d}z
+    =\int_0^1\mathrm{d}x\int_0^{1-x}\frac{(1-x-y)^2}{2}\,\mathrm{d}y .$$
+    <p>Обозначим $a=1-x$ (константа во внутреннем интеграле):
+    $\int_0^{a}\frac{(a-y)^2}{2}\mathrm{d}y=\frac12\cdot\frac{a^3}{3}=\frac{a^3}{6}$. Значит</p>
+    $$I=\int_0^1\frac{(1-x)^3}{6}\mathrm{d}x=\frac16\cdot\frac{1}{4}=\frac{1}{24}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{1}{24}\approx0{,}042$</div>
+    <p><b>Проверка по смыслу:</b> объём тетраэдра $\frac16$, среднее значение $z$ в нём — $\frac14$ (центр тяжести на высоте $\frac14$ от основания),
+    $\frac16\cdot\frac14=\frac{1}{24}$ ✓. Кстати, объём получается тем же приёмом при $f=1$.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iiint_V(x^2+y^2+z^2)\,\mathrm{d}V$ по единичному шару</div>
+      <div class="task__src">Сферические координаты</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Показать, как «работает» $r^2\sin\theta$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>В сферических координатах $x^2+y^2+z^2=r^2$, и пределы для шара радиуса 1:
+    $0\le r\le1$, $0\le\theta\le\pi$, $0\le\varphi\le2\pi$.</p>
+    $$I=\int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi}\mathrm{d}\theta\int_0^{1}r^2\cdot r^2\sin\theta\,\mathrm{d}r .$$
+    <p>Все три интеграла независимы:</p>
+    $$I=\underbrace{\int_0^{2\pi}\mathrm{d}\varphi}_{2\pi}\cdot
+    \underbrace{\int_0^{\pi}\sin\theta\,\mathrm{d}\theta}_{2}\cdot
+    \underbrace{\int_0^{1}r^4\,\mathrm{d}r}_{\frac15}=2\pi\cdot2\cdot\frac15=\frac{4\pi}{5}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{4\pi}{5}\approx2{,}51$</div>
+    <p><b>Проверка:</b> объём шара $\frac{4\pi}{3}$, среднее значение $r^2$ в единичном шаре равно $\frac{3}{5}$
+    (известный факт), произведение $\frac{4\pi}{3}\cdot\frac35=\frac{4\pi}{5}$ ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Объём тела: $x^2+y^2\le z\le 4$</div>
+      <div class="task__src">«Чаша» параболоида</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Цилиндрические координаты: тело ограничено параболоидом снизу и плоскостью сверху.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Проекция на $Oxy$:</b> где параболоид не выше плоскости: $x^2+y^2\le4$, то есть круг радиуса 2.</p>
+    <p><b>Пределы:</b> $0\le\varphi\le2\pi$, $0\le r\le2$, $r^2\le z\le4$ (так как $x^2+y^2=r^2$).</p>
+    $$V=\int_0^{2\pi}\mathrm{d}\varphi\int_0^{2}r\,\mathrm{d}r\int_{r^2}^{4}\mathrm{d}z
+    =2\pi\int_0^{2}r\,(4-r^2)\,\mathrm{d}r .$$
+    $$\int_0^2(4r-r^3)\mathrm{d}r=\left[2r^2-\frac{r^4}{4}\right]_0^2=8-4=4 .$$
+    $$V=2\pi\cdot4=8\pi .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $V=8\pi\approx25{,}1$</div>
+    <p><b>Проверка:</b> цилиндр радиуса 2 и высоты 4 имел бы объём $16\pi$; наша «чаша» ниже, $8\pi$ — ровно половина ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Объём конуса $z\ge\sqrt{x^2+y^2},\ z\le1$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Конус с вершиной в начале координат и основанием в плоскости $z=1$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>В цилиндрических: $z\ge r$, $z\le1$, $0\le r\le1$.</p>
+    $$V=\int_0^{2\pi}\mathrm{d}\varphi\int_0^1 r\,\mathrm{d}r\int_r^1\mathrm{d}z
+    =2\pi\int_0^1 r(1-r)\mathrm{d}r=2\pi\left(\frac12-\frac13\right)=\frac{\pi}{3}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $V=\dfrac{\pi}{3}$</div>
+    <p><b>Проверка по формуле:</b> $V=\frac13 S_{\text{осн}}h=\frac13\cdot\pi\cdot1^2\cdot1=\frac\pi3$ ✓.
+    Хороший признак: если ответ совпадает с геометрической формулой — почти наверняка всё верно.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">$\displaystyle\iiint_V z^2\,\mathrm{d}V$ по шару $x^2+y^2+z^2\le R^2$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Сферические координаты; аккуратно с $\cos^2\theta\sin\theta$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>$z=r\cos\theta$, значит $z^2=r^2\cos^2\theta$.</p>
+    $$I=\int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi}\mathrm{d}\theta\int_0^{R}r^2\cos^2\theta\cdot r^2\sin\theta\,\mathrm{d}r
+    =2\pi\cdot\int_0^{\pi}\cos^2\theta\sin\theta\,\mathrm{d}\theta\cdot\int_0^{R}r^4\,\mathrm{d}r .$$
+    <p>Считаем: $\int_0^{\pi}\cos^2\theta\sin\theta\,\mathrm{d}\theta$. Замена $u=\cos\theta,\ \mathrm{d}u=-\sin\theta\,\mathrm{d}\theta$:
+    $\int_{-1}^{1}u^2\,\mathrm{d}u=\frac23$ (знаки минус сократились). И $\int_0^R r^4\mathrm{d}r=\frac{R^5}{5}$.</p>
+    $$I=2\pi\cdot\frac23\cdot\frac{R^5}{5}=\frac{4\pi R^5}{15}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{4\pi R^5}{15}$</div>
+    <p><b>Проверка при $R=1$:</b> $\frac{4\pi}{15}$. Объём $\frac{4\pi}{3}$, среднее $z^2$ в шаре $\frac15$
+    (вдвое меньше, чем $\frac{3}{10}$? — проверим: у шара среднее $z^2$ равно $\frac{R^2}{5}$, произведение
+    $\frac{4\pi}{3}\cdot\frac15=\frac{4\pi}{15}$ ✓).</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iiint_V(x^2+y^2)\,\mathrm{d}V$ по цилиндру $x^2+y^2\le1,\ 0\le z\le2$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Цилиндрические координаты: $z$ отделяется.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>$x^2+y^2=r^2$ — функция не зависит от $z$, значит интеграл по $z$ даёт просто высоту 2:</p>
+    $$I=\int_0^{2\pi}\mathrm{d}\varphi\int_0^1 r^2\cdot r\,\mathrm{d}r\int_0^2\mathrm{d}z
+    =2\pi\cdot\frac14\cdot2=\pi .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\pi\approx3{,}14$</div>
+    <p><b>Проверка:</b> это момент инерции цилиндра относительно оси $Oz$ (для плотности 1):
+    $I_z=\frac{mR^2}{2}=\frac{(\pi\cdot1^2\cdot2)\cdot1}{2}=\pi$ ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">$\displaystyle\iiint_V(x^2+y^2)\,\mathrm{d}V$ по телу $z\ge\sqrt{x^2+y^2},\ z\le1$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Тело — конус; $r$ в подынтегральном выражении и якобиан дают $r^3$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    $$I=\int_0^{2\pi}\mathrm{d}\varphi\int_0^1 r^2\cdot r\,\mathrm{d}r\int_r^1\mathrm{d}z
+    =2\pi\int_0^1 r^3(1-r)\,\mathrm{d}r=2\pi\left(\frac14-\frac15\right)=\frac{\pi}{10}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{\pi}{10}=0{,}314$</div>
+    <p><b>Замечание:</b> $\int_0^1 r^3\mathrm{d}r=\frac14$, $\int_0^1r^4\mathrm{d}r=\frac15$ — разность $\frac{1}{20}$,
+    умножить на $2\pi$ — $\frac{\pi}{10}$ ✓.</p>
+  </div>
+</div>
+
+<h2>5.5. Проверь себя</h2>
+
+<div class="quiz">
+  <div class="quiz__q">1. Элемент объёма в цилиндрических координатах равен…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">$r\,\mathrm{d}r\,\mathrm{d}\varphi\,\mathrm{d}z$</button>
+    <button class="quiz__opt" data-correct="0">$\mathrm{d}r\,\mathrm{d}\varphi\,\mathrm{d}z$</button>
+    <button class="quiz__opt" data-correct="0">$r^2\mathrm{d}r\,\mathrm{d}\varphi\,\mathrm{d}z$</button>
+    <button class="quiz__opt" data-correct="0">$\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$</button>
+  </div>
+  <div class="quiz__exp">Полярные в плоскости $Oxy$ дают $r$, $z$ не меняется: $\mathrm{d}V=r\,\mathrm{d}z\,\mathrm{d}r\,\mathrm{d}\varphi$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">2. В сферических координатах (с $\theta$ от оси $Oz$) элемент объёма равен…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="0">$r\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="1">$r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="0">$r^2\cos\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="0">$\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$</button>
+  </div>
+  <div class="quiz__exp">Якобиан $r^2\sin\theta$. Помни: $r$ в квадрате, синус — от $\theta$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">3. Порядок вычисления в $\displaystyle\int_0^1\mathrm{d}x\int_0^{1-x}\mathrm{d}y\int_0^{1-x-y}f\,\mathrm{d}z$:</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">сначала $z$, потом $y$, потом $x$</button>
+    <button class="quiz__opt" data-correct="0">сначала $x$, потом $y$, потом $z$</button>
+    <button class="quiz__opt" data-correct="0">сначала $y$, потом $z$, потом $x$</button>
+    <button class="quiz__opt" data-correct="0">любой — результат не изменится</button>
+  </div>
+  <div class="quiz__exp">Внутренний — тот, что ближе к функции: $\mathrm{d}z$. Порядок задаётся расположением знаков и дифференциалов,
+  а не «удобством».</div>
+</div>
+
+<button class="btn btn--primary" id="markRead" style="margin-top:10px"></button>

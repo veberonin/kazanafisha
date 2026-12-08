@@ -1,0 +1,513 @@
+<header class="topic-head">
+  <div class="eyebrow">Тема 6 из 6</div>
+  <h1>Криволинейные интегралы I и II рода</h1>
+  <p class="lead">Два разных объекта с похожими обозначениями. I род — «по длине дуги» ($\mathrm{d}s$), число всегда со знаком плюс.
+  II род — «по координатам» ($\mathrm{d}x,\mathrm{d}y$), знак зависит от направления обхода.
+  Плюс формула Грина, которая связывает II род с двойным интегралом.</p>
+  <div class="topic-head__meta">
+    <span class="chip chip--accent">нужно знать: темы 1–3, производные, параметрические кривые</span>
+    <span class="chip">время: 70 мин</span>
+    <span class="chip">9 задач с решениями</span>
+  </div>
+</header>
+
+<h2>6.1. Криволинейный интеграл I рода (по длине дуги)</h2>
+
+<p>Кривая $L$, на ней задана функция $f(x,y)$ (например, линейная плотность проволоки).
+Режем кривую на маленькие дуги длиной $\Delta s_i$, в каждой берём точку и складываем $f\cdot\Delta s_i$:</p>
+
+<div class="formula formula--accent">
+$$\int\limits_{L} f(x,y)\,\mathrm{d}s=\lim_{\lambda\to0}\sum_{i=1}^{n} f(\xi_i,\eta_i)\,\Delta s_i .$$
+</div>
+
+<p>Расшифровка: $\mathrm{d}s$ — <b>элемент длины дуги</b> (не проекция!), $L$ — кривая, $f$ — плотность/высота.
+Если $f\equiv1$ — получаем <b>длину кривой</b>.</p>
+
+<div class="tip">
+  <div class="note__t">Три свойства, которые надо знать</div>
+  <ul style="margin-bottom:0">
+    <li><b>Не зависит от направления:</b> $\int_{AB} f\,\mathrm{d}s=\int_{BA} f\,\mathrm{d}s$. Длина дуги — не вектор.</li>
+    <li><b>Аддитивность:</b> интеграл по $L=L_1\cup L_2$ равен сумме интегралов.</li>
+    <li>Если $f\ge0$, интеграл $\ge0$.</li>
+  </ul>
+</div>
+
+<h3>Как считать: три способа задать кривую</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Кривая задана</th><th>$\mathrm{d}s$</th><th>Интеграл</th></tr></thead>
+<tbody>
+<tr><td>явно: $y=y(x)$, $a\le x\le b$</td><td>$\sqrt{1+(y')^2}\,\mathrm{d}x$</td>
+<td>$\int_a^b f(x,y(x))\sqrt{1+(y')^2}\,\mathrm{d}x$</td></tr>
+<tr><td>явно: $x=x(y)$, $c\le y\le d$</td><td>$\sqrt{1+(x')^2}\,\mathrm{d}y$</td>
+<td>$\int_c^d f(x(y),y)\sqrt{1+(x')^2}\,\mathrm{d}y$</td></tr>
+<tr><td>параметрически: $x=x(t),y=y(t)$, $t_1\le t\le t_2$</td><td>$\sqrt{(x_t')^2+(y_t')^2}\,\mathrm{d}t$</td>
+<td>$\int_{t_1}^{t_2} f(x(t),y(t))\sqrt{(x_t')^2+(y_t')^2}\,\mathrm{d}t$</td></tr>
+<tr><td>полярно: $r=r(\varphi)$, $\varphi_1\le\varphi\le\varphi_2$</td><td>$\sqrt{r^2+(r_\varphi')^2}\,\mathrm{d}\varphi$</td>
+<td>$\int_{\varphi_1}^{\varphi_2} f(r\cos\varphi,r\sin\varphi)\sqrt{r^2+(r')^2}\,\mathrm{d}\varphi$</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <div class="note__t">Откуда эти корни</div>
+  <p>Если $y=y(x)$, то маленький кусочек кривой — это гипотенуза прямоугольного треугольника с катетами
+  $\mathrm{d}x$ и $\mathrm{d}y=y'\mathrm{d}x$. По теореме Пифагора:</p>
+  $$\mathrm{d}s=\sqrt{\mathrm{d}x^2+\mathrm{d}y^2}=\sqrt{1+(y')^2}\,\mathrm{d}x .$$
+  <p>Для параметрического задания оба дифференциала выражены через $\mathrm{d}t$ — получаем корень из суммы квадратов производных.</p>
+</div>
+
+<div class="warn">
+  <div class="note__t">Главная ошибка I рода</div>
+  <p>Забыть корень и написать $\int f\,\mathrm{d}x$ вместо $\int f\,\mathrm{d}s$. Тогда это уже не «по длине дуги»,
+  а обычный интеграл по $x$ — смысл другой, ответ другой.</p>
+</div>
+
+<div class="widget" data-widget="arc">
+  <div class="widget__head">
+    <div>
+      <div class="widget__title">Интерактив: кривая режется на дуги</div>
+      <div class="widget__hint">Двигай ползунок — увеличивай число дуг. При $n\to\infty$ ломаная стремится к кривой,
+      а сумма $f\cdot\Delta s_i$ — к интегралу.</div>
+    </div>
+  </div>
+  <div class="plot-wrap">
+    <div data-plot></div>
+    <div>
+      <p style="font-size:14px;color:#b9c6d8">Длина ломаной, вписанной в окружность радиуса 1,
+      стремится к $2\pi$ — длине окружности. Так же устроен и интеграл I рода:
+      суммируем значения функции, умноженные на длины дуг.</p>
+      <div class="slider-row">
+        <input type="range" min="3" max="40" step="1" value="8">
+      </div>
+      <output style="font-size:13px;color:#8fa0b7"></output>
+    </div>
+  </div>
+</div>
+
+<h2>6.2. Криволинейный интеграл II рода (по координатам)</h2>
+
+<p>Физический прототип — <b>работа</b> силы $\vec F=(P,Q)$ вдоль пути $L$: сила умножается на перемещение:</p>
+
+<div class="formula formula--accent">
+$$\int\limits_{L} P(x,y)\,\mathrm{d}x+Q(x,y)\,\mathrm{d}y .$$
+</div>
+
+<p>Здесь $\mathrm{d}x,\mathrm{d}y$ — <b>проекции</b> перемещения на оси, а $P,Q$ — компоненты силы.
+Этот интеграл <b>чувствителен к направлению</b>:</p>
+
+<div class="formula">
+$$\int\limits_{AB} P\,\mathrm{d}x+Q\,\mathrm{d}y=-\int\limits_{BA} P\,\mathrm{d}x+Q\,\mathrm{d}y .$$
+</div>
+
+<p>При смене направления обхода знак меняется. Для замкнутого контура $\oint_L$ направление
+«положительное» — это <b>против часовой стрелки</b>.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Кривая задана</th><th>Как подставлять</th></tr></thead>
+<tbody>
+<tr><td>$y=y(x)$, $x$ от $a$ до $b$</td><td>$\int_a^b\big[P(x,y(x))+Q(x,y(x))\,y'(x)\big]\mathrm{d}x$</td></tr>
+<tr><td>параметрически $x(t),y(t)$, $t$ от $t_1$ до $t_2$</td>
+<td>$\int_{t_1}^{t_2}\big[P\,x'_t+Q\,y'_t\big]\mathrm{d}t$</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tip">
+  <div class="note__t">Практический лайфхак</div>
+  <p>Для II рода почти всегда проще всего <b>параметризация</b>: $x=x(t), y=y(t)$, тогда
+  $\mathrm{d}x=x'_t\mathrm{d}t$, $\mathrm{d}y=y'_t\mathrm{d}t$ — и интеграл становится обычным по $t$.
+  Для окружности $x^2+y^2=R^2$: $x=R\cos t,\ y=R\sin t$, $t\in[0,2\pi]$ — против часовой стрелки.</p>
+</div>
+
+<h2>6.3. Формула Грина</h2>
+
+<p>Связывает интеграл II рода по <b>замкнутому</b> контуру с двойным интегралом по области внутри него:</p>
+
+<div class="formula formula--accent">
+$$\oint\limits_{L} P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint\limits_{D}\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y .$$
+</div>
+
+<p>Условия: $L$ — замкнутая кривая без самопересечений, обходится <b>против часовой стрелки</b>,
+$P,Q$ и их частные производные непрерывны в $D$. Если обход по часовой — в правой части появится минус.</p>
+
+<div class="formula">
+<strong>Площадь через криволинейный интеграл:</strong>
+$$S=\frac12\oint\limits_L x\,\mathrm{d}y-y\,\mathrm{d}x=\oint\limits_L x\,\mathrm{d}y=-\oint\limits_L y\,\mathrm{d}x .$$
+</div>
+
+<div class="we">
+  <div class="note__t">Как не ошибиться со знаком в Грине</div>
+  <p>Мнемоника: «$Q$ стоит при $\mathrm{d}y$, и он дифференцируется по $x$». Порядок в формуле:
+  <b>$\partial Q/\partial x$ минус $\partial P/\partial y$</b>. Если перепутать — ответ будет с обратным знаком,
+  и это тут же видно по площади (площадь не может быть отрицательной).</p>
+</div>
+
+<h2>6.4. Задачи с решениями</h2>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L (x^2+y^2)^n\,\mathrm{d}s$, $L$ — окружность $x=a\cos t,\ y=a\sin t$</div>
+      <div class="task__src">Демидович № 3773</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Параметрическое задание, полный обход.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Шаг 1. $\mathrm{d}s$.</b> $x'_t=-a\sin t$, $y'_t=a\cos t$:</p>
+    $$\sqrt{(x')^2+(y')^2}=\sqrt{a^2\sin^2t+a^2\cos^2t}=a .$$
+    <p>(Для $a>0$ корень равен $a$.)</p>
+    <p><b>Шаг 2. Подынтегральная функция.</b> $x^2+y^2=a^2\cos^2t+a^2\sin^2t=a^2$, значит $(x^2+y^2)^n=a^{2n}$.</p>
+    $$\int_L(x^2+y^2)^n\mathrm{d}s=\int_0^{2\pi}a^{2n}\cdot a\,\mathrm{d}t=a^{2n+1}\cdot2\pi .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $2\pi a^{2n+1}$</div>
+    <p><b>Проверка при $n=0$:</b> $\int_L\mathrm{d}s=2\pi a$ — длина окружности ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L \sqrt{2y}\,\mathrm{d}s$, $L$ — первая арка циклоиды $x=a(t-\sin t),\ y=a(1-\cos t)$</div>
+      <div class="task__src">Демидович № 3775</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Первая арка: $t\in[0,2\pi]$. Понадобится формула $\sqrt{1-\cos t}=2\sin\frac t2$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Производные:</b> $x'_t=a(1-\cos t)$, $y'_t=a\sin t$.</p>
+    <p><b>$\mathrm{d}s$:</b></p>
+    $$\sqrt{(x')^2+(y')^2}=a\sqrt{(1-\cos t)^2+\sin^2t}=a\sqrt{1-2\cos t+\cos^2t+\sin^2t}=a\sqrt{2-2\cos t}=a\sqrt{2(1-\cos t)} .$$
+    <p>Упростим: $1-\cos t=2\sin^2\frac t2$, значит</p>
+    $$\mathrm{d}s=a\sqrt{4\sin^2\tfrac t2}=2a\sin\tfrac t2\,\mathrm{d}t\qquad(0\le t\le2\pi,\ \sin\tfrac t2\ge0) .$$
+    <p><b>Функция:</b> $\sqrt{2y}=\sqrt{2a(1-\cos t)}=\sqrt{4a\sin^2\tfrac t2}=2\sqrt a\,\sin\tfrac t2$.</p>
+    $$\int_L\sqrt{2y}\,\mathrm{d}s=\int_0^{2\pi}2\sqrt a\sin\tfrac t2\cdot2a\sin\tfrac t2\,\mathrm{d}t
+    =4a^{3/2}\int_0^{2\pi}\sin^2\tfrac t2\,\mathrm{d}t .$$
+    <p>$\int_0^{2\pi}\sin^2\frac t2\mathrm{d}t$: замена $u=\frac t2$, $\mathrm{d}t=2\mathrm{d}u$, пределы $0\ldots\pi$:
+    $2\int_0^\pi\sin^2u\,\mathrm{d}u=2\cdot\frac\pi2=\pi$.</p>
+    $$I=4a^{3/2}\cdot\pi=4\pi a^{3/2}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $4\pi a^{3/2}$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L y\,\mathrm{d}s$, $L$ — первая арка циклоиды</div>
+      <div class="task__src">Продолжение: тот же $\mathrm{d}s$, другая функция</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Используй $\mathrm{d}s=2a\sin\frac t2\mathrm{d}t$ из предыдущей задачи.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    $$\int_L y\,\mathrm{d}s=\int_0^{2\pi}a(1-\cos t)\cdot2a\sin\tfrac t2\,\mathrm{d}t
+    =2a^2\int_0^{2\pi}(1-\cos t)\sin\tfrac t2\,\mathrm{d}t .$$
+    <p>$1-\cos t=2\sin^2\frac t2$, значит интеграл $=2a^2\int_0^{2\pi}2\sin^3\frac t2\,\mathrm{d}t
+    =4a^2\int_0^{2\pi}\sin^3\tfrac t2\,\mathrm{d}t$.</p>
+    <p>Замена $u=\frac t2$: $=8a^2\int_0^{\pi}\sin^3u\,\mathrm{d}u$. А $\int_0^\pi\sin^3u\,\mathrm{d}u=\frac43$
+    (стандартный интеграл: $\int_0^\pi\sin^3=\frac{4}{3}$).</p>
+    $$I=8a^2\cdot\frac43=\frac{32a^2}{3}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{32a^2}{3}$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\oint\limits_L x\,\mathrm{d}y-y\,\mathrm{d}x$, $L$ — окружность $x^2+y^2=a^2$ (против часовой)</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Дважды: параметризацией и через формулу Грина. Сравни.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Способ 1: параметризация.</b> $x=a\cos t,\ y=a\sin t$, $t:0\to2\pi$;
+    $\mathrm{d}x=-a\sin t\,\mathrm{d}t$, $\mathrm{d}y=a\cos t\,\mathrm{d}t$:</p>
+    $$\oint_L x\,\mathrm{d}y-y\,\mathrm{d}x=\int_0^{2\pi}\big[a\cos t\cdot a\cos t-a\sin t\cdot(-a\sin t)\big]\mathrm{d}t
+    =a^2\int_0^{2\pi}(\cos^2t+\sin^2t)\mathrm{d}t=2\pi a^2 .$$
+    <p><b>Способ 2: формула Грина.</b> Здесь $P=-y$, $Q=x$ (сравни с $\oint P\mathrm{d}x+Q\mathrm{d}y$):
+    $\frac{\partial Q}{\partial x}=1$, $\frac{\partial P}{\partial y}=-1$, значит
+    $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=2$:</p>
+    $$\oint_L x\,\mathrm{d}y-y\,\mathrm{d}x=\iint_D 2\,\mathrm{d}S=2\pi a^2 .$$
+    <p><b>Смысл:</b> это удвоенная площадь круга — как и обещает формула $S=\frac12\oint(x\,\mathrm{d}y-y\,\mathrm{d}x)$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $2\pi a^2$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L (x+y)\,\mathrm{d}s$ по отрезку от $(0,0)$ до $(1,1)$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Простейший I род: проверка понимания $\mathrm{d}s$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Отрезок: $y=x$, $x\in[0,1]$; $y'=1$, значит $\mathrm{d}s=\sqrt{1+1}\,\mathrm{d}x=\sqrt2\,\mathrm{d}x$.</p>
+    $$\int_L(x+y)\mathrm{d}s=\int_0^1(x+x)\sqrt2\,\mathrm{d}x=2\sqrt2\int_0^1x\,\mathrm{d}x=2\sqrt2\cdot\frac12=\sqrt2 .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\sqrt2$</div>
+    <p><b>Проверка:</b> длина отрезка $\sqrt2$, среднее значение $x+y$ на нём равно 1 (от 0 до 2 линейно),
+    произведение $\sqrt2\cdot1=\sqrt2$ ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L x\,\mathrm{d}y$, $L$ — дуга параболы $y=x^2$ от $(0,0)$ до $(1,1)$</div>
+      <div class="task__body"></div>
+    </div>
+  </div>
+  <div class="task__body"><p>II род: подставить $y=x^2$ и не забыть $\mathrm{d}y=2x\,\mathrm{d}x$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>На кривой $y=x^2$, значит $\mathrm{d}y=2x\,\mathrm{d}x$, $x$ меняется от 0 до 1:</p>
+    $$\int_L x\,\mathrm{d}y=\int_0^1 x\cdot2x\,\mathrm{d}x=2\int_0^1x^2\,\mathrm{d}x=\frac23 .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac23$</div>
+    <p><b>Обрати внимание:</b> интеграл $\int_L x\,\mathrm{d}y$ — это площадь под кривой в смысле «$\int x\,\mathrm{d}y$»,
+    и для параболы $y=x^2$ на $[0,1]$ получается $\frac23$ — совпадает с площадью, посчитанной как
+    $\int_0^1(1-y)\,\mathrm{d}y$? Нет: $\int_0^1(1-\sqrt y)\mathrm{d}y=\frac13$. Знак и смысл зависят от того,
+    по какой переменной интегрируем — поэтому II род и требует аккуратности.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L y^2\,\mathrm{d}x+x\,\mathrm{d}y$ вдоль $y=x^2$ от $(0,0)$ до $(1,1)$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Работа векторного поля. Проверь: поле потенциально?</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Здесь $P=y^2$, $Q=x$. Проверим условие потенциальности: $\frac{\partial P}{\partial y}=2y$,
+    $\frac{\partial Q}{\partial x}=1$ — не равны, значит поле не потенциально, путь важен.</p>
+    <p>Подставляем $y=x^2$, $\mathrm{d}y=2x\,\mathrm{d}x$:</p>
+    $$\int_L y^2\mathrm{d}x+x\,\mathrm{d}y=\int_0^1\big[(x^2)^2+x\cdot2x\big]\mathrm{d}x=\int_0^1(x^4+2x^2)\mathrm{d}x
+    =\frac15+\frac23=\frac{3+10}{15}=\frac{13}{15}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{13}{15}$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Формула Грина: $\displaystyle\oint_L (x^2-y^2)\,\mathrm{d}x+2xy\,\mathrm{d}y$ по окружности $x^2+y^2=1$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Проверь, что поле потенциально — и объясни результат.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>$P=x^2-y^2$, $Q=2xy$. Считаем производные:</p>
+    $$\frac{\partial Q}{\partial x}=2y,\qquad \frac{\partial P}{\partial y}=-2y .$$
+    <p>По формуле Грина:</p>
+    $$\oint_L=\iint_D\big(2y-(-2y)\big)\mathrm{d}S=\iint_D4y\,\mathrm{d}S .$$
+    <p>Область $D$ — единичный круг, симметричный относительно оси $Ox$; функция $4y$ нечётна по $y$,
+    поэтому интеграл равен 0.</p>
+    <p><b>Проверка параметризацией:</b> $x=\cos t,y=\sin t$, $\mathrm{d}x=-\sin t\mathrm{d}t,\ \mathrm{d}y=\cos t\mathrm{d}t$:
+    $\oint=\int_0^{2\pi}[(\cos^2t-\sin^2t)(-\sin t)+2\sin t\cos t\cdot\cos t]\mathrm{d}t$ — это интеграл от
+    тригонометрического многочлена по полному периоду, он равен 0.</p>
+    <p><b>Смысл:</b> выражение $ (x^2-y^2)\mathrm{d}x+2xy\,\mathrm{d}y$ — полный дифференциал
+    функции $u=\frac{x^3}{3}-xy^2$? Проверим: $u_x=x^2-y^2$ ✓, $u_y=-2xy$ — а надо $+2xy$. Значит не полный;
+    но интеграл по замкнутому контуру всё равно 0 из-за симметрии.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $0$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Масса дуги: $y=\ln x$ от $x_1$ до $x_2$, плотность равна квадрату абсциссы</div>
+      <div class="task__src">Демидович № 3784</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Составь интеграл I рода: $m=\int_L \rho\,\mathrm{d}s$ с $\rho=x^2$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Плотность:</b> $\rho(x,y)=x^2$. <b>Кривая:</b> $y=\ln x\Rightarrow y'=\frac1x$.</p>
+    $$\mathrm{d}s=\sqrt{1+\frac{1}{x^2}}\,\mathrm{d}x=\frac{\sqrt{x^2+1}}{x}\,\mathrm{d}x\qquad(x>0) .$$
+    <p><b>Масса:</b></p>
+    $$m=\int_{x_1}^{x_2}x^2\cdot\frac{\sqrt{x^2+1}}{x}\,\mathrm{d}x=\int_{x_1}^{x_2}x\sqrt{x^2+1}\,\mathrm{d}x .$$
+    <p>Замена $u=x^2+1$, $\mathrm{d}u=2x\,\mathrm{d}x$: $\int x\sqrt{x^2+1}\mathrm{d}x=\frac13(x^2+1)^{3/2}$.</p>
+    $$m=\frac13\left[(x_2^2+1)^{3/2}-(x_1^2+1)^{3/2}\right].$$
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $m=\dfrac13\left[(x_2^2+1)^{3/2}-(x_1^2+1)^{3/2}\right]$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\oint\limits_L xy\,\mathrm{d}s$ по контуру прямоугольника $A(0,0),B(4,0),C(4,2),D(0,2)$</div>
+      <div class="task__src">Демидович № 3771 — ровно с твоего фото</div>
+    </div>
+  </div>
+  <div class="task__body"><p>I род по замкнутому контуру: считаем по четырём сторонам и складываем.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Контур $L=AB\cup BC\cup CD\cup DA$. Для I рода направление не важно — просто «пройти» все четыре стороны.</p>
+    <p><b>$AB$:</b> $y=0$, $\mathrm{d}s=\mathrm{d}x$, $x:0\to4$: $\int_0^4 x\cdot0\,\mathrm{d}x=0$.</p>
+    <p><b>$BC$:</b> $x=4$, $\mathrm{d}s=\mathrm{d}y$, $y:0\to2$: $\int_0^2 4y\,\mathrm{d}y=4\cdot\frac{4}{2}=8$.</p>
+    <p><b>$CD$:</b> $y=2$, $\mathrm{d}s=\mathrm{d}x$, $x:4\to0$ (для I рода берём $0\to4$, знак не меняется):
+    $\int_0^4 2x\,\mathrm{d}x=2\cdot8=16$.</p>
+    <p><b>$DA$:</b> $x=0$, $\mathrm{d}s=\mathrm{d}y$: $\int_0^2 0\cdot y\,\mathrm{d}y=0$.</p>
+    $$\oint_L xy\,\mathrm{d}s=0+8+16+0=24 .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $24$</div>
+    <p><b>Проверка</b> через «средние»: на $BC$ среднее $xy=4\cdot1=4$, длина 2 → 8 ✓; на $CD$ среднее $2\cdot2=4$, длина 4 → 16 ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\oint\limits_L(x-y)\,\mathrm{d}s$ по окружности $x^2+y^2=a^2$</div>
+      <div class="task__src">Демидович № 3777 — с твоего фото</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Параметризация + симметрия. Полезно увидеть, почему ответ 0.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>$x=a\cos t$, $y=a\sin t$, $\mathrm{d}s=a\,\mathrm{d}t$, $t:0\to2\pi$:</p>
+    $$\oint_L(x-y)\mathrm{d}s=\int_0^{2\pi}a(\cos t-\sin t)\cdot a\,\mathrm{d}t
+    =a^2\left(\int_0^{2\pi}\cos t\,\mathrm{d}t-\int_0^{2\pi}\sin t\,\mathrm{d}t\right)=a^2(0-0)=0 .$$
+    <p><b>Почему так:</b> на окружности у каждой точки с $x-y>0$ есть симметричная (относительно прямой $y=x$)
+    с $x-y<0$, и вклады взаимно уничтожаются. То же следует из нечётности $\cos t-\sin t$ относительно $t=\frac\pi4$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $0$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">$\displaystyle\int\limits_L \frac{\mathrm{d}s}{x-y}$, $L$ — отрезок прямой $y=\frac{x}{2}-2$ между $A(0,-2)$ и $B(4,0)$</div>
+      <div class="task__src">Демидович № 3770 — с твоего фото</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Сначала упрости подынтегральное выражение, потом считай.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Шаг 1.</b> На отрезке $y=\frac{x}{2}-2$, значит
+    $x-y=x-\frac{x}{2}+2=\frac{x}{2}+2=\frac{x+4}{2}$.</p>
+    <p><b>Шаг 2.</b> $y'=\frac12$, значит $\mathrm{d}s=\sqrt{1+\frac14}\,\mathrm{d}x=\frac{\sqrt5}{2}\,\mathrm{d}x$,
+    $x$ меняется от $0$ до $4$.</p>
+    <p><b>Шаг 3.</b></p>
+    $$\int_L\frac{\mathrm{d}s}{x-y}=\int_0^4\frac{2}{x+4}\cdot\frac{\sqrt5}{2}\,\mathrm{d}x
+    =\sqrt5\int_0^4\frac{\mathrm{d}x}{x+4}=\sqrt5\,\ln(x+4)\Big|_0^4=\sqrt5\ln\frac{8}{4}=\sqrt5\ln2 .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\sqrt5\ln2\approx1{,}55$</div>
+    <p><b>Замечание:</b> особой точки нет — на всём отрезке $x-y>0$ (от 2 до 4), поэтому интеграл сходится.</p>
+  </div>
+</div>
+
+<h2>6.5. Сводка: что выбрать</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Признак в условии</th><th>Что это</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>«длина дуги», «масса проволоки», «плотность», $\mathrm{d}s$</td><td>I род</td><td>$\mathrm{d}s=\sqrt{(x')^2+(y')^2}\mathrm{d}t$, знак не важен</td></tr>
+<tr><td>«работа», $\mathrm{d}x,\mathrm{d}y$, «циркуляция»</td><td>II род</td><td>параметризация, следить за направлением</td></tr>
+<tr><td>замкнутый контур + «вычислить»</td><td>II род</td><td>скорее всего формула Грина</td></tr>
+<tr><td>«площадь, ограниченная кривой»</td><td>—</td><td>$S=\frac12\oint(x\mathrm{d}y-y\mathrm{d}x)$</td></tr>
+<tr><td>поле вида $\nabla u$ (проверил $P_y=Q_x$)</td><td>потенциальное</td><td>интеграл не зависит от пути: $=u(B)-u(A)$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>6.6. Проверь себя</h2>
+
+<div class="quiz">
+  <div class="quiz__q">1. При смене направления обхода интеграл I рода…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">не меняется</button>
+    <button class="quiz__opt" data-correct="0">меняет знак</button>
+    <button class="quiz__opt" data-correct="0">удваивается</button>
+    <button class="quiz__opt" data-correct="0">обнуляется</button>
+  </div>
+  <div class="quiz__exp">$\mathrm{d}s>0$ — длина дуги, она не зависит от того, в какую сторону идём. Знак меняется только у II рода.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">2. $\mathrm{d}s$ для кривой $y=x^2$ равно…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">$\sqrt{1+4x^2}\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$\sqrt{1+2x}\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$2x\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$\sqrt{1+x^2}\,\mathrm{d}x$</button>
+  </div>
+  <div class="quiz__exp">$y'=2x$, поэтому $\mathrm{d}s=\sqrt{1+(y')^2}\mathrm{d}x=\sqrt{1+4x^2}\mathrm{d}x$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">3. Формула Грина: $\displaystyle\oint P\mathrm{d}x+Q\mathrm{d}y$ равно…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="0">$\displaystyle\iint_D\left(\frac{\partial P}{\partial x}-\frac{\partial Q}{\partial y}\right)\mathrm{d}S$</button>
+    <button class="quiz__opt" data-correct="1">$\displaystyle\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}S$</button>
+    <button class="quiz__opt" data-correct="0">$\displaystyle\iint_D\left(\frac{\partial P}{\partial y}+\frac{\partial Q}{\partial x}\right)\mathrm{d}S$</button>
+    <button class="quiz__opt" data-correct="0">$\displaystyle\iint_D PQ\,\mathrm{d}S$</button>
+  </div>
+  <div class="quiz__exp">Правильно: $\partial Q/\partial x-\partial P/\partial y$. Проверка на $\oint x\mathrm{d}y-y\mathrm{d}x=2S$:
+  $\partial Q/\partial x=1$, $\partial P/\partial y=-1$, разность 2 ✓.</div>
+</div>
+
+<button class="btn btn--primary" id="markRead" style="margin-top:10px"></button>

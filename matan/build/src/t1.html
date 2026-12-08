@@ -1,0 +1,399 @@
+<header class="topic-head">
+  <div class="eyebrow">Тема 1 из 6</div>
+  <h1>Границы двойного интеграла</h1>
+  <p class="lead">Задача-минимум на любой контрольной: дана область $D$ неравенствами или рисунком —
+  расставить пределы. Здесь разбираем, что означает каждый символ в записи
+  $\int_a^b \mathrm{d}x\int_{y_1(x)}^{y_2(x)} f(x,y)\,\mathrm{d}y$, и почему пределы именно такие.</p>
+  <div class="topic-head__meta">
+    <span class="chip chip--accent">нужно знать: графики функций, неравенства</span>
+    <span class="chip">время: 40–50 мин</span>
+    <span class="chip">6 задач с решением</span>
+  </div>
+</header>
+
+<h2>1.1. Что такое двойной интеграл (и зачем пределы)</h2>
+
+<p>Пусть в плоской области $D$ задана функция $f(x,y)$ — например, плотность пластинки.
+Разобьём $D$ на $n$ маленьких кусочков с площадями $\Delta S_1,\dots,\Delta S_n$, в каждом кусочке
+возьмём точку $(\xi_i,\eta_i)$ и составим сумму</p>
+
+<div class="formula">
+$$S_n=\sum_{i=1}^{n} f(\xi_i,\eta_i)\,\Delta S_i .$$
+</div>
+
+<p>Если при измельчении разбиения эти суммы стремятся к одному числу (не зависящему от способа
+дробления и выбора точек), это число называют <b>двойным интегралом</b>:</p>
+
+<div class="formula formula--accent">
+$$\iint\limits_{D} f(x,y)\,\mathrm{d}S=\lim_{\max \Delta S_i\to 0}\sum_{i=1}^{n} f(\xi_i,\eta_i)\,\Delta S_i .$$
+</div>
+
+<p>Разберём запись по частям:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Элемент</th><th>Смысл</th></tr></thead>
+<tbody>
+<tr><td>$\iint$</td><td>два знака интеграла — потому что «складываем» по двум направлениям (по $x$ и по $y$). Один знак — интеграл по отрезку, два — по площади, три — по объёму.</td></tr>
+<tr><td>$D$ под знаком</td><td>область интегрирования: множество точек плоскости, по которому суммируем.</td></tr>
+<tr><td>$f(x,y)$</td><td>подынтегральная функция. Если $f\equiv 1$, интеграл равен площади $D$.</td></tr>
+<tr><td>$\mathrm{d}S$ (или $\mathrm{d}x\,\mathrm{d}y$)</td><td>элемент площади: площадь бесконечно малого прямоугольника $\mathrm{d}x\times\mathrm{d}y$.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tip">
+  <div class="note__t">Смысл, который надо держать в голове</div>
+  <p>Двойной интеграл — это «сумма $f$ по всей площади». Если $f$ — это высота над точкой $(x,y)$,
+  то интеграл — объём тела под поверхностью $z=f(x,y)$. Если $f$ — плотность, интеграл — масса.</p>
+</div>
+
+<h2>1.2. Правильная (элементарная) область</h2>
+
+<p>Считать двойной интеграл напрямую через предел сумм невозможно. Спасает сведение к <b>двум обычным
+интегралам</b> — но это законно только для областей специального вида.</p>
+
+<p><b>Область, правильная в направлении оси $Oy$</b> (коротко: «$y$-простая»): её можно описать так,
+что при каждом фиксированном $x$ вертикальная прямая протыкает её по одному отрезку.</p>
+
+<div class="formula">
+$$D=\{(x,y):\ a\le x\le b,\ \ y_1(x)\le y\le y_2(x)\}.$$
+</div>
+
+<p>Расшифровка символов:</p>
+<ul>
+  <li>$a,b$ — <b>числа</b>: крайние (левая и правая) точки области по оси $Ox$;</li>
+  <li>$y_1(x)$ — <b>нижняя</b> граница: функция от $x$, «по какому графику идём снизу»;</li>
+  <li>$y_2(x)$ — <b>верхняя</b> граница;</li>
+  <li>фигурные скобки $\{\ \}$ читаются «множество всех пар $(x,y)$, для которых…»;</li>
+  <li>$\le$ — нестрогое неравенство, граница включена (для интеграла это не важно: граница имеет площадь 0).</li>
+</ul>
+
+<p>Тогда</p>
+<div class="formula formula--accent">
+$$\iint\limits_{D} f(x,y)\,\mathrm{d}x\,\mathrm{d}y
+=\int\limits_{a}^{b}\left(\ \int\limits_{y_1(x)}^{y_2(x)} f(x,y)\,\mathrm{d}y\right)\mathrm{d}x
+=\int\limits_{a}^{b}\mathrm{d}x\int\limits_{y_1(x)}^{y_2(x)} f(x,y)\,\mathrm{d}y .$$
+</div>
+
+<p>Аналогично для области, правильной в направлении оси $Ox$ («$x$-простой»):</p>
+<div class="formula">
+$$D=\{(x,y):\ c\le y\le d,\ \ x_1(y)\le x\le x_2(y)\},
+\qquad
+\iint\limits_{D} f\,\mathrm{d}x\,\mathrm{d}y=\int\limits_{c}^{d}\mathrm{d}y\int\limits_{x_1(y)}^{x_2(y)} f(x,y)\,\mathrm{d}x .$$
+</div>
+
+<div class="we">
+  <div class="note__t">Порядок чтения записи — источник половины ошибок</div>
+  <p>В записи $\displaystyle\int_a^b \mathrm{d}x\int_{y_1}^{y_2} f\,\mathrm{d}y$ <b>сначала вычисляют внутренний интеграл</b> —
+  тот, что стоит <b>ближе к функции</b>, то есть по $\mathrm{d}y$. Внешний (по $\mathrm{d}x$) — вторым.
+  Дифференциалы как бы «приклеены» к своим знакам интеграла: $\mathrm{d}x$ относится к $\int_a^b$, $\mathrm{d}y$ — к $\int_{y_1}^{y_2}$.</p>
+  <p>Поэтому $\int_0^1 \mathrm{d}x\int_0^x f\,\mathrm{d}y$ и $\int_0^1 \mathrm{d}y\int_0^x f\,\mathrm{d}x$ — это <b>разные</b> записи
+  (вторая вообще бессмысленна: предел $0..x$ для $x$ нельзя использовать, когда $x$ — переменная интегрирования).</p>
+</div>
+
+<h2>1.3. Алгоритм: как расставить пределы</h2>
+
+<ol class="steps">
+  <li><b>Нарисуй область $D$.</b> Даже криво — но обязательно. Найди все граничные линии
+    (это уравнения из условия: $y=x^2$, $x+y=2$, $x^2+y^2=4$ …) и точки их пересечения.</li>
+  <li><b>Выбери порядок.</b> Смотри, какими линиями ограничена область сверху/снизу:
+    если это графики $y=\varphi(x)$ — бери порядок $\mathrm{d}y$ внутри.
+    Если слева/справа — графики $x=\psi(y)$, бери $\mathrm{d}x$ внутри.</li>
+  <li><b>Найди внешние пределы</b> (числа): спроецируй область на ось внешней переменной —
+    это крайние точки «тени» области.</li>
+  <li><b>Найди внутренние пределы</b>: при фиксированном $x$ проведи вертикаль и посмотри, при каких $y$
+    она входит в область и выходит из неё: нижняя граница — вход, верхняя — выход.</li>
+  <li><b>Проверь</b>: внутренние пределы могут зависеть только от внешней переменной;
+    внешние — только числа. И всегда $y_1(x)\le y_2(x)$ на всём отрезке $[a,b]$.</li>
+</ol>
+
+<div class="widget" data-widget="strips">
+  <div class="widget__head">
+    <div>
+      <div class="widget__title">Интерактив: полосы и пределы</div>
+      <div class="widget__hint">Область $D$ между $y=x^2$ и $y=x$. Двигай ползунок и переключай порядок.</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab is-active" data-view="y">Сначала по $y$ (вертикальные полосы)</button>
+    <button class="tab" data-view="x">Сначала по $x$ (горизонтальные полосы)</button>
+  </div>
+  <div class="plot-wrap">
+    <div data-plot></div>
+    <div>
+      <div class="limits" data-limits></div>
+      <div class="slider-row">
+        <span data-t style="font-size:13px;color:#8fa0b7">x =</span>
+        <input type="range" min="0" max="1" step="0.02" value="0.5">
+      </div>
+      <output style="font-size:13px;color:#7d8ea6"></output>
+      <div class="limits" data-integral style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+<p>Обрати внимание на главное: <b>одна и та же область</b> описывается по-разному в зависимости от порядка.
+Вертикальная полоса даёт пределы $y\in[x^2,x]$ при $x\in[0,1]$, горизонтальная — $x\in[y,\sqrt{y}]$ при $y\in[0,1]$.
+Это и есть суть темы 2.</p>
+
+<h2>1.4. Типовые конфигурации (выучи как таблицу умножения)</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Область</th><th>Неравенства</th><th>Пределы (сначала $y$)</th></tr></thead>
+<tbody>
+<tr><td>Прямоугольник</td><td>$a\le x\le b,\ c\le y\le d$</td><td>$\int_a^b\mathrm{d}x\int_c^d f\,\mathrm{d}y$</td></tr>
+<tr><td>Между двумя графиками</td><td>$a\le x\le b,\ y_1(x)\le y\le y_2(x)$</td><td>$\int_a^b\mathrm{d}x\int_{y_1(x)}^{y_2(x)} f\,\mathrm{d}y$</td></tr>
+<tr><td>Треугольник с вершинами $(0,0),(1,0),(1,1)$</td><td>$0\le x\le1,\ 0\le y\le x$</td><td>$\int_0^1\mathrm{d}x\int_0^x f\,\mathrm{d}y$</td></tr>
+<tr><td>Треугольник $(0,0),(1,0),(0,1)$</td><td>$0\le x\le1,\ 0\le y\le 1-x$</td><td>$\int_0^1\mathrm{d}x\int_0^{1-x} f\,\mathrm{d}y$</td></tr>
+<tr><td>Круг $x^2+y^2\le R^2$</td><td>$-R\le x\le R,\ -\sqrt{R^2-x^2}\le y\le\sqrt{R^2-x^2}$</td><td>$\int_{-R}^{R}\mathrm{d}x\int_{-\sqrt{R^2-x^2}}^{\sqrt{R^2-x^2}} f\,\mathrm{d}y$</td></tr>
+<tr><td>Полукруг $y\ge0$</td><td>$-R\le x\le R,\ 0\le y\le\sqrt{R^2-x^2}$</td><td>$\int_{-R}^{R}\mathrm{d}x\int_{0}^{\sqrt{R^2-x^2}} f\,\mathrm{d}y$</td></tr>
+<tr><td>Параболический сегмент</td><td>$0\le x\le1,\ x^2\le y\le x$</td><td>$\int_0^1\mathrm{d}x\int_{x^2}^{x} f\,\mathrm{d}y$</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+  <div class="note__t">Когда нельзя одним повторным интегралом</div>
+  <p>Если вертикальная прямая при некотором $x$ протыкает область <b>двумя</b> отрезками
+  (например, область «подковой» или круг с вырезанным кругом), область надо <b>разбить</b> на части
+  и интеграл взять как сумму по частям. Признак: верхняя граница описывается разными формулами
+  на разных участках $x$.</p>
+</div>
+
+<h2>1.5. Задачи с решениями</h2>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">Расставить пределы: треугольник $x\ge0,\ y\ge0,\ x+y\le1$</div>
+      <div class="task__src">Классика: четвёртая часть квадрата</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Записать $\iint_D f(x,y)\,\mathrm{d}x\,\mathrm{d}y$ в порядке «сначала по $y$» и «сначала по $x$».</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Рисунок.</b> Три линии: $x=0$ (ось $Oy$), $y=0$ (ось $Ox$), $x+y=1$ — прямая через $(1,0)$ и $(0,1)$.
+    Область — треугольник с этими вершинами и прямым углом в начале координат.</p>
+    <p><b>Порядок «сначала $y$».</b> Тень на ось $Ox$: $0\le x\le 1$. При фиксированном $x$ вертикаль
+    входит в область при $y=0$ (ось) и выходит на прямой $y=1-x$. Значит</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_0^1 \mathrm{d}x\int_0^{1-x} f(x,y)\,\mathrm{d}y .$$
+    <p><b>Порядок «сначала $x$».</b> Тень на ось $Oy$: $0\le y\le1$; горизонталь входит при $x=0$ и выходит
+    на $x=1-y$:</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_0^1 \mathrm{d}y\int_0^{1-y} f(x,y)\,\mathrm{d}x .$$
+    <p><b>Проверка.</b> Подставим $f=1$ и посчитаем площадь: $\int_0^1(1-x)\,\mathrm{d}x=\tfrac12$ — верно,
+    площадь треугольника $\tfrac12\cdot1\cdot1$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\mathrm{d}x\int_0^{1-x}f\,\mathrm{d}y=\int_0^1\mathrm{d}y\int_0^{1-y}f\,\mathrm{d}x$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">Область между параболой $y=x^2$ и прямой $y=x$</div>
+      <div class="task__src">Ключевой пример всей темы</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Расставить пределы обоими способами. Область: $x^2\le y\le x$.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Точки пересечения.</b> $x^2=x\iff x(x-1)=0\iff x=0,\ x=1$. Значит $x\in[0,1]$,
+    и на этом отрезке $x^2\le x$ (проверка при $x=\tfrac12$: $\tfrac14\le\tfrac12$ ✓).</p>
+    <p><b>Сначала по $y$:</b> снизу парабола, сверху прямая —</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_0^1\mathrm{d}x\int_{x^2}^{x} f(x,y)\,\mathrm{d}y .$$
+    <p><b>Сначала по $x$:</b> горизонтальная полоса при фиксированном $y$ входит в область на прямой $x=y$
+    (слева) и выходит на параболе $x=\sqrt{y}$ (справа). Тень на ось $Oy$: $0\le y\le1$:</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_0^1\mathrm{d}y\int_{y}^{\sqrt{y}} f(x,y)\,\mathrm{d}x .$$
+    <p><b>Главная тонкость.</b> Из $y=x^2$ при $x\ge0$ получаем $x=\sqrt{y}$, а не $x=y^2$!
+    Частая ошибка — «поменять буквы» вместо того, чтобы <b>выразить</b> $x$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\mathrm{d}x\int_{x^2}^{x}f\,\mathrm{d}y=\int_0^1\mathrm{d}y\int_{y}^{\sqrt{y}}f\,\mathrm{d}x$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Круг $x^2+y^2\le R^2$: почему появляется корень</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Расставить пределы в декартовых координатах и объяснить, откуда берутся $\pm\sqrt{R^2-x^2}$.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Граница $x^2+y^2=R^2$ — не график функции, а <b>две</b> функции: верхняя полуокружность
+    $y=\sqrt{R^2-x^2}$ и нижняя $y=-\sqrt{R^2-x^2}$.</p>
+    <p>Тень на ось $Ox$: $x\in[-R,R]$. При фиксированном $x$ вертикаль входит в круг на нижней
+    полуокружности и выходит на верхней:</p>
+    $$\iint\limits_{x^2+y^2\le R^2} f\,\mathrm{d}x\,\mathrm{d}y
+    =\int_{-R}^{R}\mathrm{d}x\int_{-\sqrt{R^2-x^2}}^{\;\sqrt{R^2-x^2}} f(x,y)\,\mathrm{d}y .$$
+    <p>Смысл корня: $y^2=R^2-x^2\Rightarrow |y|=\sqrt{R^2-x^2}$, а $|y|$ раскрывается как $\pm$.</p>
+    <p><b>Проверка на $f=1$:</b> $\int_{-R}^{R}2\sqrt{R^2-x^2}\,\mathrm{d}x=2\cdot\frac{\pi R^2}{2}=\pi R^2$ ✓
+    (использован табличный интеграл $\int\sqrt{R^2-x^2}\,\mathrm{d}x$ — площадь полукруга).</p>
+    <p><b>Мораль:</b> в декартовых координатах круг — это корни и некрасиво. Именно поэтому для кругов
+    берут полярные координаты (тема 4), где всё становится $0\le r\le R,\ 0\le\varphi\le2\pi$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_{-R}^{R}\mathrm{d}x\int_{-\sqrt{R^2-x^2}}^{\sqrt{R^2-x^2}}f\,\mathrm{d}y$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Область, заданная линиями $y=x^2$ и $y=2-x$</div>
+      <div class="task__src">Нужно найти точки пересечения самому</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Расставить пределы для области, ограниченной параболой $y=x^2$ и прямой $y=2-x$.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Пересечение:</b> $x^2=2-x\iff x^2+x-2=0\iff (x+2)(x-1)=0\Rightarrow x=-2,\ x=1$.
+    Точки: $(-2,4)$ и $(1,1)$.</p>
+    <p>На отрезке $[-2,1]$ проверяем, кто выше: при $x=0$ парабола даёт $0$, прямая — $2$.
+    Значит сверху прямая $2-x$, снизу парабола $x^2$.</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_{-2}^{1}\mathrm{d}x\int_{x^2}^{2-x} f(x,y)\,\mathrm{d}y .$$
+    <p><b>Проверка площади:</b> $\int_{-2}^{1}\big[(2-x)-x^2\big]\mathrm{d}x=\Big[2x-\frac{x^2}{2}-\frac{x^3}{3}\Big]_{-2}^{1}
+    =\big(2-\tfrac12-\tfrac13\big)-\big(-4-2+\tfrac83\big)=\tfrac76+\tfrac{10}{3}=\tfrac92$.
+    Площадь сегмента $\frac{1}{6}(x_2-x_1)^3=\frac{1}{6}\cdot27=\frac92$ ✓ (полезная формула для параболы).</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_{-2}^{1}\mathrm{d}x\int_{x^2}^{2-x}f\,\mathrm{d}y$, площадь $=\dfrac92$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Область надо разбить: $D$ — трапеция с вершинами $(0,0),(2,0),(1,1),(0,1)$</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Показать, что при порядке «сначала $y$» область разбивается на две части, и записать сумму интегралов.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Границы.</b> Левая сторона — отрезок $x=0$ от $(0,0)$ до $(0,1)$; верх — $y=1$ от $(0,1)$ до $(1,1)$;
+    правая наклонная — от $(1,1)$ до $(2,0)$, её уравнение: проходит через $(1,1)$ и $(2,0)$,
+    угловой коэффициент $\frac{0-1}{2-1}=-1$, значит $y=2-x$; низ — ось $y=0$ от $(0,0)$ до $(2,0)$.</p>
+    <p><b>Почему разбиваем.</b> Смотрим на вертикаль при $x<1$: она упирается сверху в $y=1$.
+    При $x>1$ сверху уже наклонная $y=2-x$. Верхняя граница задана <b>разными формулами</b> — значит два участка.</p>
+    <p>Разбиваем по $x=1$:</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^1 f\,\mathrm{d}y+\int_1^2\mathrm{d}x\int_0^{2-x} f\,\mathrm{d}y .$$
+    <p><b>А в порядке «сначала $x$» разбивать не нужно:</b> горизонталь при любом $y\in[0,1]$ входит
+    на $x=0$ и выходит на прямой $x=2-y$:</p>
+    $$\iint_D f\,\mathrm{d}x\,\mathrm{d}y=\int_0^1\mathrm{d}y\int_0^{2-y} f\,\mathrm{d}x .$$
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\displaystyle\int_0^1\!\mathrm{d}x\!\int_0^1\!f\,\mathrm{d}y+\int_1^2\!\mathrm{d}x\!\int_0^{2-x}\!f\,\mathrm{d}y
+      =\int_0^1\!\mathrm{d}y\!\int_0^{2-y}\!f\,\mathrm{d}x$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Область между окружностями $x^2+y^2\ge1$ и $x^2+y^2\le4$, $y\ge0$</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Расставить пределы в декартовых координатах. Сколько частей потребуется?</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Это полукольцо (верхняя половина кольца между радиусами 1 и 2).</p>
+    <p><b>Вертикальные полосы.</b> При $x\in[-1,1]$ вертикаль протыкает область <b>двумя</b> кусками:
+    от 0 до нижней части малой окружности… точнее, аккуратно: при $0\le x\le1$ (и симметрично при $-1\le x\le0$)
+    вертикаль идёт от $y=\sqrt{1-x^2}$ до $y=\sqrt{4-x^2}$ — это <b>внутренняя</b> часть.
+    Но при $1<|x|\le2$ вертикаль идёт от $y=0$ до $y=\sqrt{4-x^2}$ — там малая окружность уже не мешает.</p>
+    <p>Значит нужно <b>три</b> интеграла: по $[-2,-1]$, $[-1,1]$, $[1,2]$:</p>
+    $$\iint_D f\,\mathrm{d}S=\int_{-2}^{-1}\!\mathrm{d}x\!\int_{0}^{\sqrt{4-x^2}}\!f\,\mathrm{d}y
+    +\int_{-1}^{1}\!\mathrm{d}x\!\int_{\sqrt{1-x^2}}^{\sqrt{4-x^2}}\!f\,\mathrm{d}y
+    +\int_{1}^{2}\!\mathrm{d}x\!\int_{0}^{\sqrt{4-x^2}}\!f\,\mathrm{d}y .$$
+    <p><b>Вывод:</b> в декартовых координатах кольцо — это мучение (3 интеграла). В полярных —
+    один: $1\le r\le 2,\ 0\le\varphi\le\pi$. Сравни с темой 4.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      три интеграла; в полярных координатах — один: $\int_0^\pi\!\mathrm{d}\varphi\int_1^2 f\,r\,\mathrm{d}r$</div>
+  </div>
+</div>
+
+<h2>1.6. Проверь себя</h2>
+
+<div class="quiz">
+  <div class="quiz__q">1. В записи $\displaystyle\int_0^1 \mathrm{d}x\int_{x^2}^{x} f(x,y)\,\mathrm{d}y$ какой интеграл вычисляется первым?</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">По $y$ — внутренний, при фиксированном $x$</button>
+    <button class="quiz__opt" data-correct="0">По $x$ — потому что $\mathrm{d}x$ написан первым</button>
+    <button class="quiz__opt" data-correct="0">Оба одновременно</button>
+    <button class="quiz__opt" data-correct="0">По $y$, но только после подстановки $x=0$</button>
+  </div>
+  <div class="quiz__exp">Сначала берётся интеграл, ближайший к функции: $\int_{x^2}^{x} f\,\mathrm{d}y$. При этом $x$ — константа.
+  Результат — функция от $x$, её интегрируем по $x$ от 0 до 1.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">2. Область: $0\le y\le 1$, $y\le x\le \sqrt{y}$. Какой интеграл записан верно?</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">$\int_0^1\mathrm{d}y\int_y^{\sqrt y} f\,\mathrm{d}x$</button>
+    <button class="quiz__opt" data-correct="0">$\int_0^1\mathrm{d}x\int_y^{\sqrt y} f\,\mathrm{d}y$</button>
+    <button class="quiz__opt" data-correct="0">$\int_y^{\sqrt y}\mathrm{d}x\int_0^1 f\,\mathrm{d}y$</button>
+    <button class="quiz__opt" data-correct="0">$\int_0^1\mathrm{d}y\int_{\sqrt y}^{y} f\,\mathrm{d}x$</button>
+  </div>
+  <div class="quiz__exp">Внешние пределы — числа ($0$ и $1$ по $y$), внутренние — от $y$ до $\sqrt y$, и меньшая граница внизу.
+  Вариант с $\int_y^{\sqrt y}$ снаружи невозможен: внешние пределы не могут зависеть от переменной.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">3. Когда область обязательно надо разбивать на части?</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="1">Когда верхняя (или нижняя) граница задана разными формулами на разных участках</button>
+    <button class="quiz__opt" data-correct="0">Всегда, если область не прямоугольник</button>
+    <button class="quiz__opt" data-correct="0">Когда $f$ содержит корень</button>
+    <button class="quiz__opt" data-correct="0">Никогда: двойной интеграл всегда сводится к одному повторному</button>
+  </div>
+  <div class="quiz__exp">Разбиение нужно, если вертикаль (или горизонталь) протыкает область более чем одним отрезком —
+  то есть граница «переключается» между формулами.</div>
+</div>
+
+<div class="note">
+  <div class="note__t">Дальше</div>
+  <p>Ты умеешь ставить пределы. Следующий шаг — научиться их <b>переставлять</b>: это отдельная задача
+  контрольной и главный приём, когда интеграл «не берётся».</p>
+</div>
+
+<button class="btn btn--primary" id="markRead" style="margin-top:10px"></button>

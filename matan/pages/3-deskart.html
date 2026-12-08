@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Двойной интеграл: вычисление — Контрольная по матанализу</title>
+<meta name="description" content="Декартовы координаты, площадь, объём, свойства">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="t3">
+<div class="scrim" id="scrim"></div>
+<header class="topbar">
+  <button class="topbar__btn" id="menuBtn" aria-label="Меню">☰</button>
+  <div class="topbar__title">Двойной интеграл: вычисление</div>
+  <div class="topbar__progress" id="topProgress">0%</div>
+</header>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content"><div class="content-inner">
+<header class="topic-head">
+  <div class="eyebrow">Тема 3 из 6</div>
+  <h1>Двойной интеграл в декартовых координатах</h1>
+  <p class="lead">Здесь интеграл уже надо <b>довести до числа</b>. Разбираем свойства (линейность, аддитивность,
+  оценка), геометрический смысл (площадь и объём) и, главное, — технику вычисления без арифметических катастроф.</p>
+  <div class="topic-head__meta">
+    <span class="chip chip--accent">нужно знать: темы 1–2</span>
+    <span class="chip">время: 50 мин</span>
+    <span class="chip">7 задач с полными вычислениями</span>
+  </div>
+</header>
+
+<h2>3.1. Определение и обозначения</h2>
+
+<p>Двойной интеграл от $f$ по области $D$ — это предел интегральных сумм (см. тему 1):</p>
+<div class="formula">
+$$\iint\limits_{D} f(x,y)\,\mathrm{d}x\,\mathrm{d}y=\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i,\eta_i)\,\Delta S_i,$$
+</div>
+<p>где $\lambda=\max\operatorname{diam}(D_i)$ — максимальный «размер» кусочка разбиения,
+$(\xi_i,\eta_i)\in D_i$ — произвольная точка кусочка, $\Delta S_i$ — его площадь.</p>
+
+<p>Обозначения одного и того же:</p>
+<div class="formula">
+$$\iint\limits_D f\,\mathrm{d}S=\iint\limits_D f\,\mathrm{d}x\,\mathrm{d}y=\iint\limits_D f(x,y)\,\mathrm{d}\sigma .$$
+</div>
+<p>$\mathrm{d}S$, $\mathrm{d}\sigma$, $\mathrm{d}x\,\mathrm{d}y$ — три записи элемента площади, разницы нет.</p>
+
+<div class="tip">
+  <div class="note__t">Достаточное условие существования</div>
+  <p>Если $D$ — ограниченная замкнутая область с кусочно-гладкой границей, а $f$ непрерывна в $D$,
+  то интеграл существует. На контрольной это всегда выполнено — можно не проверять.</p>
+</div>
+
+<h2>3.2. Свойства — с расшифровкой каждого</h2>
+
+<div class="formula">
+<strong>1. Линейность.</strong>
+$$\iint\limits_D\big[\alpha f+\beta g\big]\mathrm{d}S=\alpha\iint\limits_D f\,\mathrm{d}S+\beta\iint\limits_D g\,\mathrm{d}S$$
+</div>
+<p>$\alpha,\beta$ — числа (константы). Константу можно выносить за знак интеграла и «заносить» внутрь.
+Сумма интегралов = интеграл суммы.</p>
+
+<div class="formula">
+<strong>2. Аддитивность по области.</strong>
+$$\iint\limits_{D_1\cup D_2} f\,\mathrm{d}S=\iint\limits_{D_1} f\,\mathrm{d}S+\iint\limits_{D_2} f\,\mathrm{d}S
+\quad(D_1,D_2 \text{ не перекрываются})$$
+</div>
+<p>Область можно резать на части (именно этим пользуемся при разбиении в темах 1–2).</p>
+
+<div class="formula">
+<strong>3. Площадь и объём.</strong>
+$$S(D)=\iint\limits_D 1\,\mathrm{d}S,\qquad
+V=\iint\limits_D f(x,y)\,\mathrm{d}S\ \ (f\ge0)$$
+</div>
+<p>Интеграл от единицы — площадь области. Интеграл от неотрицательной $f$ — объём тела
+под поверхностью $z=f(x,y)$ над областью $D$.</p>
+
+<div class="formula">
+<strong>4. Оценка и среднее.</strong>
+$$m\cdot S(D)\le\iint\limits_D f\,\mathrm{d}S\le M\cdot S(D),\qquad
+f_{\text{ср}}=\frac{1}{S(D)}\iint\limits_D f\,\mathrm{d}S$$
+</div>
+<p>$m,M$ — минимум и максимум $f$ в $D$. Среднее значение функции по области — это интеграл, делённый на площадь.</p>
+
+<div class="formula">
+<strong>5. Модуль.</strong>
+$$\left|\iint\limits_D f\,\mathrm{d}S\right|\le\iint\limits_D |f|\,\mathrm{d}S$$
+</div>
+
+<div class="warn">
+  <div class="note__t">Чего НЕЛЬЗЯ делать</div>
+  <ul style="margin-bottom:0">
+    <li>Нельзя «разделить» двойной интеграл на произведение двух интегралов, если область не прямоугольник:
+    $\iint_D fg\,\mathrm{d}S\ne\int f\,\mathrm{d}x\cdot\int g\,\mathrm{d}y$ в общем случае.</li>
+    <li>Нельзя выносить за знак интеграла переменную интегрирования: $\int_0^1 x\,\mathrm{d}x$ — это число,
+    а $\int_0^1 x f(y)\,\mathrm{d}y=x\int_0^1 f(y)\mathrm{d}y$ законно только если $x$ — <b>внешняя</b> переменная.</li>
+  </ul>
+</div>
+
+<h2>3.3. Техника: как не запутаться в вычислениях</h2>
+
+<p>Схема ровно такая: <b>рисунок → пределы → внутренний интеграл (как функция внешней переменной) → внешний интеграл.</b></p>
+
+<ol class="steps">
+  <li><b>Расставить пределы</b> (тема 1). Записать интеграл в виде $\int_a^b\mathrm{d}x\int_{y_1(x)}^{y_2(x)}f\,\mathrm{d}y$.</li>
+  <li><b>Внутренний интеграл.</b> Интегрируем по $y$, считая $x$ <b>константой</b>: все множители с $x$
+    выносим за знак внутреннего интеграла.</li>
+  <li><b>Подстановка пределов.</b> Получили функцию $F(x)$ — вместо $y$ подставляем $y_2(x)$, вычитаем значение при $y_1(x)$.
+    Не забываем скобки!</li>
+  <li><b>Упростить $F(x)$</b> до интегрирования. Раскрыть скобки, привести подобные — так проще.</li>
+  <li><b>Внешний интеграл</b> по $x$ от $a$ до $b$ — получаем число.</li>
+  <li><b>Проверка размерности/знака:</b> если $f\ge0$ в $D$, ответ должен быть $\ge0$.</li>
+</ol>
+
+<div class="note">
+  <div class="note__t">«Вынос константы» — главный приём</div>
+  <p>Пусть $f(x,y)=x^2y$. Тогда</p>
+  $$\int_0^1\mathrm{d}x\int_{x^2}^{x}x^2y\,\mathrm{d}y=\int_0^1 x^2\left(\int_{x^2}^{x}y\,\mathrm{d}y\right)\mathrm{d}x
+  =\int_0^1 x^2\cdot\frac{y^2}{2}\Big|_{x^2}^{x}\mathrm{d}x=\frac12\int_0^1 x^2(x^2-x^4)\mathrm{d}x .$$
+  <p>Вынесли $x^2$ — и внутренний интеграл стал табличным.</p>
+</div>
+
+<div class="widget" data-widget="area">
+  <div class="widget__head">
+    <div>
+      <div class="widget__title">Интерактив: область между двумя параболами</div>
+      <div class="widget__hint">Полоса показывает, что при каждом $x$ внутренний интеграл берётся по $y$ от нижней кривой к верхней.</div>
+    </div>
+  </div>
+  <div class="plot-wrap">
+    <div data-plot></div>
+    <div>
+      <div class="limits" data-limits></div>
+      <div class="slider-row">
+        <input type="range" min="-1" max="1" step="0.02" value="0.4">
+      </div>
+      <output style="font-size:13px;color:#8fa0b7"></output>
+    </div>
+  </div>
+</div>
+
+<h2>3.4. Задачи с решениями</h2>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint\limits_D (x+y)\,\mathrm{d}x\,\mathrm{d}y$, где $D:\ \{(x,y):0\le x\le1,\ 0\le y\le x^2\}$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Вычислить.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Область: под параболой $y=x^2$ на отрезке $x\in[0,1]$ (пределы уже даны).</p>
+    $$\iint_D(x+y)\mathrm{d}x\,\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^{x^2}(x+y)\,\mathrm{d}y
+    =\int_0^1\left[xy+\frac{y^2}{2}\right]_{0}^{x^2}\mathrm{d}x$$
+    $$=\int_0^1\left(x\cdot x^2+\frac{x^4}{2}\right)\mathrm{d}x=\int_0^1\left(x^3+\frac{x^4}{2}\right)\mathrm{d}x
+    =\frac{x^4}{4}+\frac{x^5}{10}\Big|_0^1=\frac14+\frac1{10}=\frac{7}{20}.$$
+    <p><b>Проверка:</b> подынтегральная функция $x+y\ge0$ в $D$ — ответ положительный ✓.
+    Порядок величины: $S(D)=\int_0^1x^2\mathrm{d}x=\tfrac13$, среднее значение $f$ — около $1$, значит ответ
+    порядка $0{,}35$ — сходится ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{7}{20}=0{,}35$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D x^2y\,\mathrm{d}x\,\mathrm{d}y$, $D:\ 0\le x\le1,\ x^2\le y\le x$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Отработка выноса константы.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    $$\iint_D x^2y\,\mathrm{d}y\,\mathrm{d}x=\int_0^1 x^2\left(\int_{x^2}^{x}y\,\mathrm{d}y\right)\mathrm{d}x
+    =\int_0^1 x^2\cdot\frac{y^2}{2}\Big|_{x^2}^{x}\mathrm{d}x$$
+    $$=\frac12\int_0^1x^2\big(x^2-x^4\big)\mathrm{d}x=\frac12\int_0^1\big(x^4-x^6\big)\mathrm{d}x
+    =\frac12\left(\frac15-\frac17\right)=\frac12\cdot\frac{2}{35}=\frac{1}{35}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{1}{35}\approx0{,}0286$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Площадь области между $y=x^2$ и $y=2-x^2$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Найти $S(D)$ через двойной интеграл.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Пересечение:</b> $x^2=2-x^2\Rightarrow 2x^2=2\Rightarrow x=\pm1$, точки $(\pm1,1)$.</p>
+    <p><b>Кто выше:</b> при $x=0$: $2-x^2=2>x^2=0$, значит сверху $2-x^2$.</p>
+    $$S=\iint_D 1\,\mathrm{d}S=\int_{-1}^{1}\mathrm{d}x\int_{x^2}^{2-x^2}\mathrm{d}y
+    =\int_{-1}^{1}\big(2-2x^2\big)\mathrm{d}x=\left[2x-\frac{2x^3}{3}\right]_{-1}^{1}=2\left(2-\frac23\right)=\frac83.$$
+    <p>Здесь удобно заметить чётность: $4\int_0^1(1-x^2)\mathrm{d}x=4(1-\tfrac13)=\tfrac83$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $S=\dfrac83\approx2{,}67$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D y\,\mathrm{d}x\,\mathrm{d}y$, $D:\ x^2\le y\le\sqrt{x}$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Область между двумя кривыми, обе «на боку» — сначала определи точки пересечения.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Пересечение:</b> $x^2=\sqrt x\Rightarrow x^4=x\Rightarrow x(x^3-1)=0\Rightarrow x=0,x=1$.</p>
+    <p>На $[0,1]$: $x^2\le\sqrt x$ (при $x=\tfrac14$: $\tfrac1{16}\le\tfrac12$ ✓), значит снизу $x^2$, сверху $\sqrt x$.</p>
+    $$\iint_D y\,\mathrm{d}y\,\mathrm{d}x=\int_0^1\mathrm{d}x\int_{x^2}^{\sqrt x}y\,\mathrm{d}y
+    =\int_0^1\frac{\sqrt x^2-x^4}{2}\mathrm{d}x=\frac12\int_0^1(x-x^4)\mathrm{d}x$$
+    $$=\frac12\left(\frac12-\frac15\right)=\frac12\cdot\frac{3}{10}=\frac{3}{20}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{3}{20}=0{,}15$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Объём тела: $0\le z\le 1-x-y$ над треугольником $x\ge0,y\ge0,x+y\le1$</div>
+      <div class="task__src">Тетраэдр</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Вычислить объём через двойной интеграл.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Объём под поверхностью $z=1-x-y$:</p>
+    $$V=\iint_D(1-x-y)\,\mathrm{d}S=\int_0^1\mathrm{d}x\int_0^{1-x}(1-x-y)\,\mathrm{d}y .$$
+    <p>При фиксированном $x$ обозначим $a=1-x$ (константа). Тогда</p>
+    $$\int_0^{a}(a-y)\mathrm{d}y=\left[ay-\frac{y^2}{2}\right]_0^{a}=a^2-\frac{a^2}{2}=\frac{a^2}{2}=\frac{(1-x)^2}{2}.$$
+    $$V=\int_0^1\frac{(1-x)^2}{2}\mathrm{d}x=\frac12\cdot\frac{(1-x)^3}{-3}\Big|_0^1=\frac12\cdot\frac13=\frac16.$$
+    <p><b>Проверка:</b> тетраэдр с вершинами $(0,0,0),(1,0,0),(0,1,0),(0,0,1)$; его объём $\frac16\cdot S_{\text{осн}}\cdot h=\frac16\cdot\frac12\cdot1=\frac16$ ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $V=\dfrac16$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint\limits_{[0,1]^2}(x^2+y^2)\,\mathrm{d}x\,\mathrm{d}y$ и среднее значение</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Квадрат. Найди интеграл и среднее значение функции.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    $$\iint_{[0,1]^2}(x^2+y^2)\mathrm{d}x\,\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^1(x^2+y^2)\mathrm{d}y
+    =\int_0^1\left(x^2+\frac13\right)\mathrm{d}x=\frac13+\frac13=\frac23.$$
+    <p><b>Среднее:</b> $S=1$, значит $f_{\text{ср}}=\frac23$. Проверка здравым смыслом: $f$ меняется от $0$ (в углу)
+    до $2$ (в противоположном углу), среднее около $1$ — но реально $\frac23$, потому что «маленькие» значения
+    занимают большую часть квадрата ✓.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac23$; среднее $\dfrac23$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D y^2\,\mathrm{d}S$, $D$ — треугольник $(0,0),(1,0),(1,1)$; и оценить через $m S\le I\le MS$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Вычислить и проверить оценкой.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Область:</b> $0\le x\le1$, $0\le y\le x$.</p>
+    $$I=\int_0^1\mathrm{d}x\int_0^{x}y^2\,\mathrm{d}y=\int_0^1\frac{x^3}{3}\mathrm{d}x=\frac{1}{3}\cdot\frac14=\frac{1}{12}.$$
+    <p><b>Оценка.</b> В $D$: $0\le y\le1$, значит $0\le y^2\le1$, то есть $m=0$, $M=1$.
+    Площадь $S(D)=\frac12$. Оценка: $0\le I\le\frac12$. Наш ответ $\frac1{12}\approx0{,}083$ попадает ✓.</p>
+    <p><b>Более точная оценка:</b> в треугольнике $y\le x\le1$, поэтому $y^2\le x$… возьмём $M=1$ (достигается в точке $(1,1)$),
+    $m=0$ (в точках оси). Уточнить можно по линиям уровня: $y\ge0$ даёт только нижнюю границу.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $I=\dfrac1{12}$, оценка $0\le I\le\dfrac12$ ✓</div>
+  </div>
+</div>
+
+<h2>3.5. Разбор типичных ошибок в вычислениях</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ошибка</th><th>Как выглядит</th><th>Как правильно</th></tr></thead>
+<tbody>
+<tr><td>Забыли, что $x$ — константа</td><td>$\int_0^x (x+y)\mathrm{d}y\to\frac{x^2}{2}+\frac{x^2}{2}$</td><td>$\int_0^x(x+y)\mathrm{d}y=xy+\frac{y^2}{2}\big|_0^x=x^2+\frac{x^2}{2}$</td></tr>
+<tr><td>Потеряли скобки при подстановке</td><td>$y^2\big|_{x^2}^{x}=x^2-x^4$</td><td>$y^2\big|_{x^2}^{x}=x^2-(x^2)^2=x^2-x^4$ ✓ (а вот $y\big|_{x^2}^{x}=x-x^2$)</td></tr>
+<tr><td>Сложили вместо вычитания</td><td>$F(y_2)+F(y_1)$</td><td>$F(y_2)-F(y_1)$</td></tr>
+<tr><td>Неверный порядок</td><td>$\int\mathrm{d}x\int f\,\mathrm{d}y$ считают сначала по $x$</td><td>сначала по $y$ — тот дифференциал, что ближе к $f$</td></tr>
+<tr><td>Перепутаны кривые «верх/низ»</td><td>$\int_{x}^{x^2}$ вместо $\int_{x^2}^{x}$</td><td>проверка пробной точкой</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3.6. Проверь себя</h2>
+
+<div class="quiz">
+  <div class="quiz__q">1. $\displaystyle\int_0^1\mathrm{d}x\int_0^{x}x\,\mathrm{d}y$ равно…</div>
+  <div class="quiz__opts">
+<button class="quiz__opt" data-correct="0">$1$</button>
+<button class="quiz__opt" data-correct="0">$\dfrac12$</button>
+<button class="quiz__opt" data-correct="0">$\dfrac14$</button>
+<button class="quiz__opt" data-correct="1">$\dfrac13$</button>
+  </div>
+  <div class="quiz__exp">Внутренний: $\int_0^x x\,\mathrm{d}y=x\cdot x=x^2$ (здесь $x$ — константа по $y$).
+  Внешний: $\int_0^1x^2\mathrm{d}x=\frac13$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">2. Чему равен $\displaystyle\iint_D 1\,\mathrm{d}S$?</div>
+  <div class="quiz__opts">
+<button class="quiz__opt" data-correct="0">периметру границы $D$</button>
+<button class="quiz__opt" data-correct="0">объёму цилиндра высотой 1 над $D$ (это то же число, но смысл другой)</button>
+<button class="quiz__opt" data-correct="0">единице</button>
+<button class="quiz__opt" data-correct="1">площади области $D$</button>
+  </div>
+  <div class="quiz__exp">Интеграл от единицы по площади — это сумма площадей кусочков, то есть площадь $D$
+  (численно совпадает с объёмом цилиндра высоты 1).</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">3. Если $f\ge0$ в $D$, то интеграл…</div>
+  <div class="quiz__opts">
+<button class="quiz__opt" data-correct="0">равен площади $D$</button>
+<button class="quiz__opt" data-correct="0">обязательно положителен</button>
+<button class="quiz__opt" data-correct="1">неотрицателен</button>
+<button class="quiz__opt" data-correct="0">может быть любого знака</button>
+  </div>
+  <div class="quiz__exp">Неотрицателен; строго положителен, только если $f$ не равна нулю почти всюду.</div>
+</div>
+
+<button class="btn btn--primary" id="markRead" style="margin-top:10px"></button>
+
+
+      <div class="pagenav">
+        <a class="prev" href="../pages/2-poryadok.html"><span>← Назад</span><b>Смена порядка интегрирования</b></a>
+        <a class="next" href="../pages/4-polyarnye.html"><span>Дальше →</span><b>Полярные координаты</b></a>
+      </div>
+  </div></main>
+</div>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1c2736;border:1px solid #2e3d54;color:#e8eef7;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.45)"></div>
+<style>#toast.show{opacity:1!important;transform:translateX(-50%) translateY(0)!important}</style>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/widgets.js"></script>
+</body>
+</html>

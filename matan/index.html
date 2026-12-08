@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>План подготовки — Контрольная по матанализу</title>
+<meta name="description" content="Что учить и в каком порядке">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<div class="scrim" id="scrim"></div>
+<header class="topbar">
+  <button class="topbar__btn" id="menuBtn" aria-label="Меню">☰</button>
+  <div class="topbar__title">План подготовки</div>
+  <div class="topbar__progress" id="topProgress">0%</div>
+</header>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content"><div class="content-inner">
+<header class="hero">
+  <div class="eyebrow">Математический анализ · 2 семестр</div>
+  <h1>Кратн. и криволинейные интегралы<br>за одну подготовку</h1>
+  <p class="hero__sub">Шесть тем контрольной, разобранные «по символам»: каждое обозначение,
+  каждый предел, каждый шаг. С интерактивными картинками областей и задачами с полными решениями.</p>
+</header>
+
+<div class="note">
+  <div class="note__t">Как этим пользоваться</div>
+  <p>Иди по темам <b>по порядку</b>: в каждой — теория с расшифровкой каждого символа, алгоритм,
+  задачи с полными решениями и мини-тест. Кнопки «Показать решение» и «Отметить пройденной»
+  сохраняют прогресс в браузере.</p>
+  <p style="margin-bottom:0">Спешишь? <a href="cheatsheet.html">Шпаргалка</a> →
+  <a href="pages/exam.html">пробная контрольная</a>.</p>
+</div>
+
+<div class="topic-grid">
+  <a class="topic-card" href="pages/1-granicy.html" data-nav-id="t1">
+    <span class="topic-card__done">✓</span>
+    <span class="topic-card__n">ТЕМА 1</span>
+    <span class="topic-card__t">Границы двойного интеграла</span>
+    <span class="topic-card__d">Что такое область $D$, почему пределы «вложенные» и как из рисунка получить пределы интегрирования.</span>
+    <span class="topic-card__meta">теория · 6 задач · интерактивные полосы</span>
+  </a>
+  <a class="topic-card" href="pages/2-poryadok.html" data-nav-id="t2">
+    <span class="topic-card__done">✓</span>
+    <span class="topic-card__n">ТЕМА 2</span>
+    <span class="topic-card__t">Смена порядка интегрирования</span>
+    <span class="topic-card__d">Как переписать $\mathrm{d}y\,\mathrm{d}x$ в $\mathrm{d}x\,\mathrm{d}y$ и когда это спасает.</span>
+    <span class="topic-card__meta">алгоритм · разбиение области · 6 задач</span>
+  </a>
+  <a class="topic-card" href="pages/3-deskart.html" data-nav-id="t3">
+    <span class="topic-card__done">✓</span>
+    <span class="topic-card__n">ТЕМА 3</span>
+    <span class="topic-card__t">Вычисление в декартовых координатах</span>
+    <span class="topic-card__d">Свойства, площадь, объём, сведение к повторному интегралу и аккуратное интегрирование.</span>
+    <span class="topic-card__meta">свойства · 7 задач · разбор ошибок</span>
+  </a>
+  <a class="topic-card" href="pages/4-polyarnye.html" data-nav-id="t4">
+    <span class="topic-card__done">✓</span>
+    <span class="topic-card__n">ТЕМА 4</span>
+    <span class="topic-card__t">Полярные координаты</span>
+    <span class="topic-card__d">Откуда якобиан $r$, как читать $\rho=\rho(\varphi)$, кардиоида, лемниската, интеграл Гаусса.</span>
+    <span class="topic-card__meta">якобиан · кривые · 7 задач</span>
+  </a>
+  <a class="topic-card" href="pages/5-trojnoj.html" data-nav-id="t5">
+    <span class="topic-card__done">✓</span>
+    <span class="topic-card__n">ТЕМА 5</span>
+    <span class="topic-card__t">Тройной интеграл</span>
+    <span class="topic-card__d">Три знака интеграла, пределы по $z$, цилиндрические и сферические координаты.</span>
+    <span class="topic-card__meta">3 системы координат · 8 задач</span>
+  </a>
+  <a class="topic-card" href="pages/6-krivolinejnye.html" data-nav-id="t6">
+    <span class="topic-card__done">✓</span>
+    <span class="topic-card__n">ТЕМА 6</span>
+    <span class="topic-card__t">Криволинейные интегралы</span>
+    <span class="topic-card__d">I род (по длине дуги) и II род (по координатам), $ds$, ориентация, формула Грина.</span>
+    <span class="topic-card__meta">2 рода · Грин · 9 задач</span>
+  </a>
+</div>
+
+<div class="note">
+  <div class="note__t">Как читать и как сохранить</div>
+  <p>Сайт полностью офлайновый: страницы открываются двойным кликом по <code>index.html</code>,
+  интернет не нужен. Чтобы получить PDF — <b>Ctrl+P</b> (⌘+P на Mac) → «Сохранить как PDF»:
+  решения задач и шпаргалка выведутся целиком, без кнопок и меню.</p>
+</div>
+
+<h2>План на 3 дня (если контрольная «скоро»)</h2>
+
+<ol class="steps">
+  <li><b>День 1 — постановка задачи (темы 1–2).</b>
+    Научись рисовать область и писать пределы в обоих порядках. Это половина успеха:
+    если пределы верные, интеграл почти всегда посчитается. Сделай 8–10 задач «только расставить пределы»,
+    не вычисляя.</li>
+  <li><b>День 2 — техника (темы 3–5).</b>
+    Отработай декартовы вычисления до автоматизма, потом полярные ($r\,dr\,d\varphi$!) и тройной.
+    Выучи наизусть: $dx\,dy=r\,dr\,d\varphi$, $dV=r\,dz\,dr\,d\varphi$, $dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$.</li>
+  <li><b>День 3 — криволинейные (тема 6) + прогон.</b>
+    $ds$ для трёх способов задания кривой, знак в интеграле II рода, формула Грина.
+    В конце — <a href="pages/exam.html">пробная контрольная</a> на время, без подсказок.</li>
+</ol>
+
+<h2>Мини-словарь обозначений</h2>
+<p>Дальше эти символы встречаются постоянно — вот расшифровка «по буквам»:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Символ</th><th>Читается</th><th>Что значит</th></tr></thead>
+<tbody>
+<tr><td>$\iint\limits_D f(x,y)\,\mathrm{d}x\,\mathrm{d}y$</td><td>«двойной интеграл по области D»</td><td>предел интегральных сумм: область режут на кусочки площадью $\Delta S_i$, в каждом берут значение $f$ и складывают $f\cdot\Delta S_i$</td></tr>
+<tr><td>$\mathrm{d}x\,\mathrm{d}y$</td><td>«элемент площади»</td><td>площадь бесконечно малого прямоугольничка со сторонами $\mathrm{d}x$ и $\mathrm{d}y$; в полярных — $r\,\mathrm{d}r\,\mathrm{d}\varphi$</td></tr>
+<tr><td>$\mathrm{d}V$</td><td>«элемент объёма»</td><td>$\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ в декартовых</td></tr>
+<tr><td>$\int_a^b \mathrm{d}x \int_{y_1(x)}^{y_2(x)} f\,\mathrm{d}y$</td><td>«повторный интеграл»</td><td>сначала интегрируем по $y$ (при фиксированном $x$), результат — функция от $x$, потом по $x$</td></tr>
+<tr><td>$\mathrm{d}s$</td><td>«элемент длины дуги»</td><td>длина бесконечно малого кусочка кривой</td></tr>
+<tr><td>$\oint_L$</td><td>«по замкнутому контуру»</td><td>интеграл по замкнутой кривой; направление обхода важно для II рода</td></tr>
+<tr><td>$\rho,\varphi$</td><td>«ро, фи»</td><td>полярные координаты: расстояние от начала координат и угол от оси $Ox$</td></tr>
+<tr><td>$r,\theta,\varphi$</td><td>«эр, тэта, фи»</td><td>сферические: радиус, угол от оси $Oz$, угол в плоскости $Oxy$</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tip">
+  <div class="note__t">Три формулы, которые решают половину работы</div>
+  <div class="formula">
+    $$\iint\limits_D f\,\mathrm{d}x\,\mathrm{d}y=\int_a^b\!\mathrm{d}x\int_{y_1(x)}^{y_2(x)} f(x,y)\,\mathrm{d}y
+    \qquad\text{(если область «правильная» по }y\text{)}$$
+    $$\mathrm{d}x\,\mathrm{d}y \;=\; r\,\mathrm{d}r\,\mathrm{d}\varphi$$
+    $$\oint_L P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint\limits_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y$$
+  </div>
+</div>
+
+<h2>Что чаще всего валят на контрольной</h2>
+<div class="warn">
+  <div class="note__t">Топ-5 ошибок</div>
+  <ol style="margin-bottom:0">
+    <li><b>Пределы внешнего интеграла зависят от переменной.</b> Нельзя: $\int_0^x \mathrm{d}x$. Внешние пределы — всегда числа.</li>
+    <li><b>Забыли $r$</b> при переходе в полярные. Тогда ответ занижен в «среднем $r$» раз.</li>
+    <li><b>Перепутали порядок</b>: $\int \mathrm{d}x\int f\,\mathrm{d}y$ — сначала по $y$, хотя $\mathrm{d}x$ написан первым. Порядок задают <i>знаки интеграла и дифференциалы справа налево</i>.</li>
+    <li><b>Не нарисовали область</b> и взяли «очевидные» пределы. 90 % ошибок в темах 1–2 — из-за отсутствия рисунка.</li>
+    <li><b>Знак в интеграле II рода</b>: при обходе против часовой стрелки и «правильной» формуле Грина минус не появляется, а при обходе по часовой — всё меняет знак.</li>
+  </ol>
+</div>
+
+<div class="quick">
+  <a href="pages/1-granicy.html"><b>Начать с темы 1 →</b><small>Границы двойного интеграла</small></a>
+  <a href="cheatsheet.html"><b>Шпаргалка</b><small>Все формулы сразу</small></a>
+  <a href="pages/exam.html"><b>Пробная контрольная</b><small>6 задач, таймер, ответы</small></a>
+</div>
+
+
+  </div></main>
+</div>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1c2736;border:1px solid #2e3d54;color:#e8eef7;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.45)"></div>
+<style>#toast.show{opacity:1!important;transform:translateX(-50%) translateY(0)!important}</style>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

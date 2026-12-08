@@ -1,0 +1,146 @@
+<header class="topic-head">
+  <div class="eyebrow">Повторение</div>
+  <h1>Шпаргалка: все формулы</h1>
+  <p class="lead">Одна страница, которую стоит перечитать перед контрольной. Ctrl+P — и на бумагу.</p>
+</header>
+
+<div class="cheat">
+
+<h2 style="margin-top:0">Тема 1 · Пределы двойного интеграла</h2>
+
+<div class="formula">
+$$\iint\limits_{D}f\,\mathrm{d}x\,\mathrm{d}y=\int\limits_{a}^{b}\mathrm{d}x\int\limits_{y_1(x)}^{y_2(x)}f\,\mathrm{d}y
+\qquad D:\ a\le x\le b,\ y_1(x)\le y\le y_2(x)$$
+</div>
+<div class="formula">
+$$\iint\limits_{D}f\,\mathrm{d}x\,\mathrm{d}y=\int\limits_{c}^{d}\mathrm{d}y\int\limits_{x_1(y)}^{x_2(y)}f\,\mathrm{d}x
+\qquad D:\ c\le y\le d,\ x_1(y)\le x\le x_2(y)$$
+</div>
+<div class="note"><div class="note__t">Правила</div>
+<p>Внешние пределы — только числа. Внутренние — функции внешней переменной. Внутренний интеграл — тот, что ближе к $f$.
+Если полоса протыкает область дважды — разбивай на части.</p></div>
+
+<h2>Тема 2 · Смена порядка</h2>
+<div class="formula">
+$$\int\limits_{a}^{b}\mathrm{d}x\int\limits_{y_1(x)}^{y_2(x)}f\,\mathrm{d}y=\int\limits_{c}^{d}\mathrm{d}y\int\limits_{x_1(y)}^{x_2(y)}f\,\mathrm{d}x
+\quad(\text{Фубини})$$
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Кривая</th><th>$x$ через $y$</th></tr></thead>
+<tbody>
+<tr><td>$y=x^2$</td><td>$x=\pm\sqrt y$ (знак — по рисунку)</td></tr>
+<tr><td>$y=\sqrt x$</td><td>$x=y^2$</td></tr>
+<tr><td>$x+y=a$</td><td>$x=a-y$</td></tr>
+<tr><td>$y=\ln x$</td><td>$x=e^y$</td></tr>
+<tr><td>$x^2+y^2=R^2$</td><td>$x=\pm\sqrt{R^2-y^2}$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Тема 3 · Вычисление, свойства</h2>
+<div class="cheat-grid">
+<div>
+<div class="formula">$$S(D)=\iint\limits_D1\,\mathrm{d}S,\qquad V=\iint\limits_D f\,\mathrm{d}S\ (f\ge0)$$</div>
+</div>
+<div>
+<div class="formula">$$mS\le\iint\limits_D f\,\mathrm{d}S\le MS,\qquad f_{\text{ср}}=\frac{1}{S}\iint\limits_D f\,\mathrm{d}S$$</div>
+</div>
+</div>
+<div class="formula">
+$$\iint\limits_D(\alpha f+\beta g)=\alpha\iint\limits_D f+\beta\iint\limits_D g,\qquad
+\iint\limits_{D_1\cup D_2}=\iint\limits_{D_1}+\iint\limits_{D_2}$$
+</div>
+
+<h2>Тема 4 · Полярные координаты</h2>
+<div class="formula formula--accent">
+$$x=r\cos\varphi,\quad y=r\sin\varphi,\quad \mathrm{d}x\,\mathrm{d}y=r\,\mathrm{d}r\,\mathrm{d}\varphi,\quad
+J=\frac{\partial(x,y)}{\partial(r,\varphi)}=r$$
+</div>
+<div class="formula">
+$$\iint\limits_D f\,\mathrm{d}S=\int\limits_{\varphi_1}^{\varphi_2}\mathrm{d}\varphi\int\limits_{r_1(\varphi)}^{r_2(\varphi)}f(r\cos\varphi,r\sin\varphi)\,r\,\mathrm{d}r,
+\qquad S=\frac12\int\limits_{\varphi_1}^{\varphi_2}r^2(\varphi)\,\mathrm{d}\varphi$$
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Кривая</th><th>Пределы $\varphi$</th></tr></thead>
+<tbody>
+<tr><td>$r=R$</td><td>$0\ldots2\pi$</td></tr>
+<tr><td>$r=R\cos\varphi$</td><td>$-\frac\pi2\ldots\frac\pi2$</td></tr>
+<tr><td>$r=R\sin\varphi$</td><td>$0\ldots\pi$</td></tr>
+<tr><td>$r=a(1+\cos\varphi)$</td><td>$0\ldots2\pi$</td></tr>
+<tr><td>$r^2=a^2\cos2\varphi$</td><td>$-\frac\pi4\ldots\frac\pi4$ (+ симметрия)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Тема 5 · Тройной интеграл</h2>
+<div class="formula">
+$$\iiint\limits_V f\,\mathrm{d}V=\int\limits_a^b\mathrm{d}x\int\limits_{y_1(x)}^{y_2(x)}\mathrm{d}y\int\limits_{z_1(x,y)}^{z_2(x,y)}f\,\mathrm{d}z$$
+</div>
+<div class="formula formula--accent">
+$$\text{цилиндр.: } \mathrm{d}V=r\,\mathrm{d}z\,\mathrm{d}r\,\mathrm{d}\varphi
+\qquad
+\text{сфер.: } \mathrm{d}V=r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi$$
+</div>
+<div class="formula">
+$$x=r\sin\theta\cos\varphi,\quad y=r\sin\theta\sin\varphi,\quad z=r\cos\theta$$
+</div>
+<div class="note"><div class="note__t">Объёмы-эталоны</div>
+<p>Шар: $\frac{4\pi R^3}{3}$. Конус: $\frac13\pi R^2h$. Параболоид $z=r^2$ до $z=H$: $\frac{\pi H^2}{2}$. Тетраэдр $x+y+z\le1$: $\frac16$.</p></div>
+
+<h2>Тема 6 · Криволинейные интегралы</h2>
+<div class="formula">
+<strong>I род:</strong>
+$$\int\limits_L f\,\mathrm{d}s=\int\limits_{t_1}^{t_2}f(x(t),y(t))\sqrt{(x_t')^2+(y_t')^2}\,\mathrm{d}t$$
+</div>
+<div class="formula">
+$$\mathrm{d}s=\sqrt{1+(y')^2}\,\mathrm{d}x=\sqrt{1+(x')^2}\,\mathrm{d}y=\sqrt{r^2+(r_\varphi')^2}\,\mathrm{d}\varphi$$
+</div>
+<div class="formula">
+<strong>II род:</strong>
+$$\int\limits_L P\,\mathrm{d}x+Q\,\mathrm{d}y=\int\limits_{t_1}^{t_2}\big[P\,x_t'+Q\,y_t'\big]\mathrm{d}t$$
+</div>
+<div class="formula formula--accent">
+<strong>Грин:</strong>
+$$\oint\limits_L P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint\limits_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y$$
+</div>
+<div class="formula">
+$$S=\frac12\oint\limits_L x\,\mathrm{d}y-y\,\mathrm{d}x,\qquad
+\text{потенц. поле: } P_y=Q_x\Rightarrow\int_L P\mathrm{d}x+Q\mathrm{d}y=u(B)-u(A)$$
+</div>
+
+<h2>Табличные интегралы, без которых никуда</h2>
+<div class="formula">
+$$\int x^n\mathrm{d}x=\frac{x^{n+1}}{n+1}\ (n\ne-1),\quad \int\frac{\mathrm{d}x}{x}=\ln|x|,\quad
+\int e^{kx}\mathrm{d}x=\frac{e^{kx}}{k}$$
+</div>
+<div class="formula">
+$$\int\sin^2x\,\mathrm{d}x=\frac{x}{2}-\frac{\sin2x}{4},\qquad
+\int\cos^2x\,\mathrm{d}x=\frac{x}{2}+\frac{\sin2x}{4},\qquad
+\int_0^{\pi}\sin^3x\,\mathrm{d}x=\frac43$$
+</div>
+<div class="formula">
+$$\int\sqrt{a^2-x^2}\,\mathrm{d}x=\frac{x}{2}\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin\frac xa,\qquad
+\int x\sqrt{x^2+a^2}\,\mathrm{d}x=\frac13(x^2+a^2)^{3/2}$$
+</div>
+<div class="formula">
+$$\int\cos^2\varphi\,\mathrm{d}\varphi\ \text{по периоду}={\pi},\qquad
+\int_0^{2\pi}\cos\varphi\,\mathrm{d}\varphi=0,\qquad
+1-\cos t=2\sin^2\frac t2$$
+</div>
+
+<h2>Чек-лист перед сдачей</h2>
+<div class="tip">
+<ol style="margin-bottom:0">
+  <li>Нарисовал область? Точки пересечения найдены?</li>
+  <li>Внешние пределы — числа, внутренние — функции? Нижний предел $\le$ верхнего?</li>
+  <li>В полярных/цилиндрических есть множитель $r$? В сферических — $r^2\sin\theta$?</li>
+  <li>Порядок интегрирования совпадает с расположением дифференциалов?</li>
+  <li>Знак II рода: направление обхода учтено? Для Грина — против часовой?</li>
+  <li>Ответ неотрицателен там, где функция неотрицательна?</li>
+  <li>Порядок величины разумный (сравнил с площадью/объёмом)?</li>
+</ol>
+</div>
+
+</div>

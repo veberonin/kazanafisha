@@ -1,0 +1,363 @@
+<header class="topic-head">
+  <div class="eyebrow">Тема 4 из 6</div>
+  <h1>Двойной интеграл в полярных координатах</h1>
+  <p class="lead">Главная тема для кругов, секторов, кардиоид и лемнискат. Здесь надо понять две вещи:
+  <b>что такое $\rho$ и $\varphi$</b> и <b>почему появляется множитель $r$</b>. Если поймёшь множитель —
+  больше никогда его не забудешь.</p>
+  <div class="topic-head__meta">
+    <span class="chip chip--accent">нужно знать: темы 1–3</span>
+    <span class="chip">время: 60 мин</span>
+    <span class="chip">7 задач с решениями</span>
+  </div>
+</header>
+
+<h2>4.1. Что такое полярные координаты</h2>
+
+<p>Точку на плоскости можно задать не «сколько вправо и сколько вверх», а «под каким углом и как далеко».
+Выберем начало координат $O$ (полюс) и луч $Ox$ (полярная ось). Тогда:</p>
+<ul>
+  <li>$r$ (или $\rho$) — <b>расстояние</b> от полюса до точки, $r\ge0$, измеряется в тех же единицах, что $x,y$;</li>
+  <li>$\varphi$ — <b>угол</b> от полярной оси против часовой стрелки, измеряется в радианах.</li>
+</ul>
+
+<div class="formula formula--accent">
+$$x=r\cos\varphi,\qquad y=r\sin\varphi,\qquad r=\sqrt{x^2+y^2},\qquad \operatorname{tg}\varphi=\frac{y}{x}.$$
+</div>
+
+<p>Обрати внимание: $\operatorname{tg}\varphi=y/x$ определяет угол <b>с точностью до $\pi$</b> —
+поэтому на практике угол выбирают по рисунку (в какой четверти точка), а не «по формуле арктангенса».</p>
+
+<div class="tip">
+  <div class="note__t">Главное следствие для интегралов</div>
+  <p>$x^2+y^2=r^2$ — поэтому <b>круг и всё круглое в полярных координатах становится простым</b>:
+  $x^2+y^2\le R^2\iff r\le R$. А в декартовых это $\pm\sqrt{R^2-x^2}$ и мучения.</p>
+</div>
+
+<h2>4.2. Откуда берётся множитель $r$ (якобиан)</h2>
+
+<p>В декартовых координатах элемент площади — прямоугольник со сторонами $\mathrm{d}x$ и $\mathrm{d}y$, его площадь
+$\mathrm{d}x\,\mathrm{d}y$. В полярных координатах «координатная сетка» другая: линии $r=\mathrm{const}$ — окружности,
+линии $\varphi=\mathrm{const}$ — лучи. Маленький «криволинейный прямоугольничек» имеет:</p>
+<ul>
+  <li>сторону вдоль луча: $\mathrm{d}r$;</li>
+  <li>сторону вдоль окружности: дуга радиуса $r$ на угле $\mathrm{d}\varphi$, её длина $r\,\mathrm{d}\varphi$.</li>
+</ul>
+<p>Значит его площадь</p>
+<div class="formula formula--accent">
+$$\mathrm{d}S=\underbrace{r\,\mathrm{d}\varphi}_{\text{дуга}}\cdot\underbrace{\mathrm{d}r}_{\text{радиус}}=r\,\mathrm{d}r\,\mathrm{d}\varphi .$$
+</div>
+
+<p>Формально это <b>якобиан</b> замены:</p>
+<div class="formula">
+$$J=\frac{\partial(x,y)}{\partial(r,\varphi)}=
+\begin{vmatrix}
+\dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial\varphi}\\[8pt]
+\dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial\varphi}
+\end{vmatrix}
+=\begin{vmatrix}\cos\varphi & -r\sin\varphi\\ \sin\varphi & r\cos\varphi\end{vmatrix}
+=r\cos^2\varphi+r\sin^2\varphi=r .$$
+</div>
+
+<div class="warn">
+  <div class="note__t">Самая дорогая ошибка темы</div>
+  <p>Забыть множитель $r$: написать $\mathrm{d}x\,\mathrm{d}y=\mathrm{d}r\,\mathrm{d}\varphi$. Это <b>неверно</b>.
+  Множитель $r$ — не «украшение», а часть площади. Без него ответ занижается (иногда в разы).</p>
+  <p>Мнемоника: <b>«эр — это радиус, он же площадь»</b> — элемент площади содержит $r$.</p>
+</div>
+
+<h2>4.3. Как ставить пределы в полярных координатах</h2>
+
+<ol class="steps">
+  <li><b>Нарисуй область</b> и пойми, «круглая» ли она. Если да — полярные координаты почти наверняка выгодны.</li>
+  <li><b>Найди пределы по $\varphi$:</b> это угловой «раствор» области — от луча, где область начинается,
+    до луча, где кончается. Для полного круга с центром в $O$: $0\le\varphi\le2\pi$;
+    для верхней полуплоскости: $0\le\varphi\le\pi$; для первой четверти: $0\le\varphi\le\frac\pi2$.</li>
+  <li><b>Найди пределы по $r$:</b> при фиксированном $\varphi$ луч входит в область при $r=r_1(\varphi)$
+    и выходит при $r=r_2(\varphi)$. Если область «прилегает» к полюсу — нижний предел 0.</li>
+  <li><b>Не забудь $r$ перед $\mathrm{d}r$.</b></li>
+  <li><b>Проверь:</b> $r_1\le r_2$ и $r_2(\varphi)\ge0$ на всём отрезке по $\varphi$.</li>
+</ol>
+
+<div class="formula">
+$$\iint\limits_D f(x,y)\,\mathrm{d}x\,\mathrm{d}y=\int\limits_{\varphi_1}^{\varphi_2}\mathrm{d}\varphi\int\limits_{r_1(\varphi)}^{r_2(\varphi)} f\big(r\cos\varphi,\ r\sin\varphi\big)\,r\,\mathrm{d}r .$$
+</div>
+
+<p>Расшифровка: $f(r\cos\varphi,r\sin\varphi)$ — подставляем выражение $x,y$ через полярные;
+$r$ — якобиан; порядок: сначала по $r$ (внутренний), потом по $\varphi$.</p>
+
+<div class="widget" data-widget="polar">
+  <div class="widget__head">
+    <div>
+      <div class="widget__title">Интерактив: области в полярных координатах</div>
+      <div class="widget__hint">Вращай луч ползунком. Следи, как меняется описание $D$.</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab is-active" data-view="circle">Круг $r\le R$</button>
+    <button class="tab" data-view="shifted">$x^2+y^2\le2x$</button>
+    <button class="tab" data-view="cardioid">Кардиоида</button>
+    <button class="tab" data-view="lemniscate">Лемниската</button>
+  </div>
+  <div class="plot-wrap">
+    <div data-plot></div>
+    <div>
+      <div class="limits" data-limits></div>
+      <div class="slider-row">
+        <input type="range" min="0" max="6.28" step="0.01" value="0.9">
+      </div>
+      <output data-theta style="font-size:13px;color:#8fa0b7"></output>
+      <div class="limits" data-integral style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+<h2>4.4. Кривые в полярных координатах: что надо узнавать</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Уравнение</th><th>Название</th><th>Как выглядит</th><th>Пределы $\varphi$</th></tr></thead>
+<tbody>
+<tr><td>$r=R$</td><td>окружность</td><td>радиус $R$ с центром в полюсе</td><td>$0\ldots2\pi$</td></tr>
+<tr><td>$r=R\cos\varphi$</td><td>окружность</td><td>диаметр $R$, центр $(R/2,0)$, проходит через полюс</td><td>$-\frac\pi2\ldots\frac\pi2$</td></tr>
+<tr><td>$r=R\sin\varphi$</td><td>окружность</td><td>центр $(0,R/2)$, проходит через полюс</td><td>$0\ldots\pi$</td></tr>
+<tr><td>$r=a(1+\cos\varphi)$</td><td>кардиоида</td><td>«сердечко», острие в полюсе вправо</td><td>$0\ldots2\pi$</td></tr>
+<tr><td>$r=a(1-\cos\varphi)$</td><td>кардиоида</td><td>острие влево</td><td>$0\ldots2\pi$</td></tr>
+<tr><td>$r^2=a^2\cos2\varphi$</td><td>лемниската Бернулли</td><td>«бабочка» из двух лепестков</td><td>$-\frac\pi4\ldots\frac\pi4$ и симметрично</td></tr>
+<tr><td>$r=a\cos3\varphi$</td><td>трёхлепестковая роза</td><td>3 лепестка</td><td>лепесток: $-\frac\pi6\ldots\frac\pi6$</td></tr>
+<tr><td>$\varphi=\alpha$</td><td>луч</td><td>прямая из полюса под углом $\alpha$</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <div class="note__t">Площадь в полярных координатах</div>
+  <p>При $f\equiv1$ получаем формулу площади, которую часто спрашивают отдельно:</p>
+  $$S=\frac12\int\limits_{\varphi_1}^{\varphi_2}r^2(\varphi)\,\mathrm{d}\varphi .$$
+  <p>Множитель $\frac12$ — от интегрирования $r\,\mathrm{d}r$: $\int_0^{r(\varphi)}r\,\mathrm{d}r=\frac{r^2}{2}$.</p>
+</div>
+
+<h2>4.5. Задачи с решениями</h2>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">база</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D e^{-(x^2+y^2)}\,\mathrm{d}x\,\mathrm{d}y$, $D$ — четверть круга $x^2+y^2\le R^2$, $x\ge0,y\ge0$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Первый переход в полярные координаты: пределы простые.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>В первой четверти угол $0\le\varphi\le\frac\pi2$, радиус $0\le r\le R$.
+    Подынтегральная функция: $x^2+y^2=r^2$, значит $e^{-(x^2+y^2)}=e^{-r^2}$.</p>
+    $$I=\int_0^{\pi/2}\mathrm{d}\varphi\int_0^{R}e^{-r^2}\,r\,\mathrm{d}r
+    =\frac{\pi}{2}\int_0^{R}r e^{-r^2}\mathrm{d}r .$$
+    <p>Замена $u=r^2,\ \mathrm{d}u=2r\,\mathrm{d}r$: $\int_0^R r e^{-r^2}\mathrm{d}r=\frac12\big[-e^{-u}\big]_0^{R^2}=\frac12\big(1-e^{-R^2}\big)$.</p>
+    $$I=\frac{\pi}{2}\cdot\frac{1-e^{-R^2}}{2}=\frac{\pi}{4}\big(1-e^{-R^2}\big).$$
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\dfrac{\pi}{4}\big(1-e^{-R^2}\big)$</div>
+    <p><b>Зачем это важно:</b> при $R\to\infty$ получаем $\frac\pi4$ на четверть, а на всю плоскость —
+    знаменитый интеграл Гаусса $\iint_{\mathbb{R}^2}e^{-(x^2+y^2)}\mathrm{d}x\,\mathrm{d}y=\pi$,
+    откуда $\int_{-\infty}^{\infty}e^{-x^2}\mathrm{d}x=\sqrt\pi$. В декартовых координатах это доказать нельзя.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D r\,\mathrm{d}S$ по области $x^2+y^2\le 2x$</div>
+      <div class="task__src">Круг, сдвинутый из полюса</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Ключевой пример: пределы по $r$ зависят от $\varphi$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Что за область.</b> $x^2-2x+y^2\le0\iff(x-1)^2+y^2\le1$ — круг радиуса 1 с центром $(1,0)$,
+    он проходит через начало координат.</p>
+    <p><b>Уравнение в полярных.</b> Подставим $x=r\cos\varphi,\ y=r\sin\varphi$:</p>
+    $$r^2\le 2r\cos\varphi\iff r\le 2\cos\varphi\quad(r\ge0).$$
+    <p>Условие $2\cos\varphi\ge0$ даёт $-\frac\pi2\le\varphi\le\frac\pi2$.</p>
+    <p><b>Интеграл.</b> Здесь $f=r$, значит $f\cdot J=r\cdot r=r^2$:</p>
+    $$I=\int_{-\pi/2}^{\pi/2}\mathrm{d}\varphi\int_0^{2\cos\varphi}r^2\,\mathrm{d}r
+    =\int_{-\pi/2}^{\pi/2}\frac{(2\cos\varphi)^3}{3}\,\mathrm{d}\varphi=\frac83\int_{-\pi/2}^{\pi/2}\cos^3\varphi\,\mathrm{d}\varphi .$$
+    <p>Считаем $\int\cos^3\varphi\,\mathrm{d}\varphi=\int(1-\sin^2\varphi)\mathrm{d}(\sin\varphi)=\sin\varphi-\frac{\sin^3\varphi}{3}$.
+    На симметричном отрезке $[-\frac\pi2,\frac\pi2]$: значение $\sin\frac\pi2-\frac13\sin^3\frac\pi2=1-\frac13=\frac23$,
+    при $-\frac\pi2$ — противоположное, разность $\frac43$.</p>
+    $$I=\frac83\cdot\frac43=\frac{32}{9}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{32}{9}\approx3{,}56$</div>
+    <p><b>Проверка:</b> $S(D)=\pi R^2=\pi$, среднее $r$ — около 1, значит ответ порядка $\pi\approx3{,}14$ ✓.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">Площадь, ограниченная кардиоидой $r=1+\cos\varphi$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Через формулу $S=\frac12\int r^2\mathrm{d}\varphi$.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Кардиоида обходится полностью при $0\le\varphi\le2\pi$.</p>
+    $$S=\frac12\int_0^{2\pi}(1+\cos\varphi)^2\,\mathrm{d}\varphi
+    =\frac12\int_0^{2\pi}\big(1+2\cos\varphi+\cos^2\varphi\big)\mathrm{d}\varphi .$$
+    <p>Считаем по частям, помня, что по полному периоду интегралы от $\cos$ и $\sin$ равны нулю:</p>
+    $$\int_0^{2\pi}1\,\mathrm{d}\varphi=2\pi,\qquad \int_0^{2\pi}\cos\varphi\,\mathrm{d}\varphi=0,\qquad
+    \int_0^{2\pi}\cos^2\varphi\,\mathrm{d}\varphi=\pi .$$
+    <p>Последнее — по формуле понижения степени $\cos^2\varphi=\frac{1+\cos2\varphi}{2}$.</p>
+    $$S=\frac12\big(2\pi+0+\pi\big)=\frac{3\pi}{2}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $S=\dfrac{3\pi}{2}\approx4{,}71$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Площадь петли лемнискаты $r^2=2\cos2\varphi$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Разберись с пределами по $\varphi$ и симметрией.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Где существует.</b> Нужно $2\cos2\varphi\ge0\iff\cos2\varphi\ge0\iff -\frac\pi4\le\varphi\le\frac\pi4$
+    (и ещё $[\frac{3\pi}{4},\frac{5\pi}{4}]$). Это два лепестка вдоль оси $Ox$.</p>
+    <p><b>Один лепесток:</b> $\varphi\in[-\frac\pi4,\frac\pi4]$, $0\le r\le\sqrt{2\cos2\varphi}$.</p>
+    $$S_{\text{одного}}=\frac12\int_{-\pi/4}^{\pi/4}2\cos2\varphi\,\mathrm{d}\varphi
+    =\int_0^{\pi/4}2\cos2\varphi\,\mathrm{d}\varphi=\Big[\sin2\varphi\Big]_0^{\pi/4}=1 .$$
+    <p>(использована чётность: интеграл по симметричному отрезку — удвоенный по половине).</p>
+    <p><b>Оба лепестка:</b> $S=2$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> лепесток $=1$; вся фигура $S=2$</div>
+    <p><b>Тонкость:</b> если просят «площадь, ограниченную лемнискатой», обычно имеют в виду оба лепестка (2),
+    а если «площадь лепестка» — 1. Читай формулировку.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D \arctan\frac{y}{x}\,\mathrm{d}x\,\mathrm{d}y$, $D$ — четверть единичного круга в первой четверти</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Замена делает подынтегральную функцию совсем простой.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>В первой четверти $\arctan\frac yx=\arctan(\operatorname{tg}\varphi)=\varphi$, причём $\varphi\in[0,\frac\pi2]$ —
+    без неоднозначности.</p>
+    $$I=\left(\int_0^{\pi/2}\varphi\,\mathrm{d}\varphi\right)\cdot\left(\int_0^{1}r\,\mathrm{d}r\right)
+    =\left[\frac{\varphi^2}{2}\right]_0^{\pi/2}\cdot\left[\frac{r^2}{2}\right]_0^{1}
+    =\frac{\pi^2}{8}\cdot\frac12=\frac{\pi^2}{16}.$$
+    <p>Пояснение по шагам: $\left[\frac{\varphi^2}{2}\right]_0^{\pi/2}=\frac{1}{2}\cdot\frac{\pi^2}{4}=\frac{\pi^2}{8}$;
+    $\left[\frac{r^2}{2}\right]_0^1=\frac12$; произведение $=\frac{\pi^2}{16}$.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{\pi^2}{16}\approx0{,}617$</div>
+    <p><b>Важно:</b> интеграл разбился на произведение, потому что подынтегральная функция $=\varphi\cdot r$
+    (произведение функции только от $\varphi$ на функцию только от $r$) и пределы независимы.
+    В декартовых координатах так «повезло» бы не всегда.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">средне</span>
+    <div>
+      <div class="task__title">$\displaystyle\iint_D(x^2+y^2)\,\mathrm{d}S$ по кругу радиуса $a$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Сравни с декартовым вычислением — почувствуй разницу.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>$x^2+y^2=r^2$, элемент площади $r\,\mathrm{d}r\,\mathrm{d}\varphi$:</p>
+    $$I=\int_0^{2\pi}\mathrm{d}\varphi\int_0^{a}r^2\cdot r\,\mathrm{d}r
+    =2\pi\cdot\frac{a^4}{4}=\frac{\pi a^4}{2}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{\pi a^4}{2}$</div>
+    <p><b>Сравни:</b> в декартовых пришлось бы считать $\int_{-a}^{a}\mathrm{d}x\int_{-\sqrt{a^2-x^2}}^{\sqrt{a^2-x^2}}(x^2+y^2)\mathrm{d}y$
+    — с корнями и громоздкими заменами. В полярных — три строчки.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">сложнее</span>
+    <div>
+      <div class="task__title">Объём тела над кругом $x^2+y^2\le1$ под поверхностью $z=x^2+y^2$</div>
+    </div>
+  </div>
+  <div class="task__body"><p>Геометрический смысл + полярные координаты.</p></div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Отметить решённой</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Это «параболоид-чаша»: $z=r^2$ над единичным кругом.</p>
+    $$V=\iint_D(x^2+y^2)\mathrm{d}S=\int_0^{2\pi}\mathrm{d}\varphi\int_0^1 r^2\cdot r\,\mathrm{d}r
+    =2\pi\cdot\frac14=\frac{\pi}{2}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $V=\dfrac{\pi}{2}$</div>
+    <p><b>Проверка:</b> объём цилиндра той же площади и высоты 1 был бы $\pi$. Наша «чаша» ниже —
+    $\frac\pi2<\pi$ ✓, причём ровно вдвое (средняя высота $\frac12$).</p>
+  </div>
+</div>
+
+<h2>4.6. Проверь себя</h2>
+
+<div class="quiz">
+  <div class="quiz__q">1. Чему равен $\mathrm{d}x\,\mathrm{d}y$ в полярных координатах?</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="0">$\mathrm{d}r\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="1">$r\,\mathrm{d}r\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="0">$r^2\,\mathrm{d}r\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="0">$\dfrac{1}{r}\,\mathrm{d}r\,\mathrm{d}\varphi$</button>
+  </div>
+  <div class="quiz__exp">Якобиан перехода $J=r$: площадь криволинейного прямоугольника $\mathrm{d}r\cdot r\,\mathrm{d}\varphi$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">2. Область $x^2+y^2\le2x$ в полярных координатах — это…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="0">$0\le r\le2$, $0\le\varphi\le\pi$</button>
+    <button class="quiz__opt" data-correct="1">$0\le r\le2\cos\varphi$, $-\frac\pi2\le\varphi\le\frac\pi2$</button>
+    <button class="quiz__opt" data-correct="0">$0\le r\le2\sin\varphi$, $0\le\varphi\le\pi$</button>
+    <button class="quiz__opt" data-correct="0">$0\le r\le2\cos\varphi$, $0\le\varphi\le\pi$</button>
+  </div>
+  <div class="quiz__exp">$r^2\le2r\cos\varphi\Rightarrow r\le2\cos\varphi$, и нужно $2\cos\varphi\ge0$, то есть $\varphi\in[-\pi/2,\pi/2]$.</div>
+</div>
+
+<div class="quiz">
+  <div class="quiz__q">3. Площадь в полярных координатах вычисляется как…</div>
+  <div class="quiz__opts">
+    <button class="quiz__opt" data-correct="0">$\int r\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="1">$\frac12\int r^2\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="0">$\int r^2\,\mathrm{d}\varphi$</button>
+    <button class="quiz__opt" data-correct="0">$\frac12\int r\,\mathrm{d}\varphi$</button>
+  </div>
+  <div class="quiz__exp">$S=\iint 1\cdot r\,\mathrm{d}r\,\mathrm{d}\varphi$; внутренний $\int_0^{r(\varphi)}r\,\mathrm{d}r=\frac{r^2}{2}$.</div>
+</div>
+
+<button class="btn btn--primary" id="markRead" style="margin-top:10px"></button>

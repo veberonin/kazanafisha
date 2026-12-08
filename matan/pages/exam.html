@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Пробная контрольная — Контрольная по матанализу</title>
+<meta name="description" content="6 задач с таймером и ответами">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="exam">
+<div class="scrim" id="scrim"></div>
+<header class="topbar">
+  <button class="topbar__btn" id="menuBtn" aria-label="Меню">☰</button>
+  <div class="topbar__title">Пробная контрольная</div>
+  <div class="topbar__progress" id="topProgress">0%</div>
+</header>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content"><div class="content-inner">
+<header class="topic-head">
+  <div class="eyebrow">Повторение</div>
+  <h1>Пробная контрольная</h1>
+  <p class="lead">Шесть задач — по одной на каждую тему, как в твоём списке. Сначала реши полностью на бумаге,
+  потом открывай решения. Таймер ниже — просто чтобы почувствовать темп (реально на контрольной ~90 минут).</p>
+</header>
+
+<div class="widget">
+  <div class="widget__head">
+    <div class="widget__title">Таймер</div>
+    <div class="widget__hint">90 минут — типичный лимит</div>
+  </div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div id="clock" style="font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:1px;color:#ffb454">90:00</div>
+    <button class="btn btn--primary" id="startBtn">Старт</button>
+    <button class="btn btn--ghost" id="resetBtn">Сброс</button>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="1">задача 1</span>
+    <div>
+      <div class="task__title">Расставить границы двойного интеграла</div>
+      <div class="task__src">Тема 1</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Для области $D$, ограниченной линиями $y=x^2$ и $y=2x$, расставить пределы в обоих порядках.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Решено</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>Пересечение:</b> $x^2=2x\Rightarrow x(x-2)=0\Rightarrow x=0,\ x=2$; точки $(0,0)$ и $(2,4)$.
+    На $[0,2]$ парабола ниже прямой (проверка $x=1$: $1\le2$ ✓).</p>
+    <p><b>Порядок «сначала $y$»:</b> $0\le x\le2$, $x^2\le y\le2x$:</p>
+    $$\iint_D f\,\mathrm{d}S=\int_0^2\mathrm{d}x\int_{x^2}^{2x}f\,\mathrm{d}y .$$
+    <p><b>Порядок «сначала $x$»:</b> тень на ось $Oy$ — от $0$ до $4$ (высшая точка $(2,4)$!).
+    При фиксированном $y$: слева прямая $x=y/2$ (из $y=2x$), справа парабола $x=\sqrt y$ (из $y=x^2$, $x\ge0$):</p>
+    $$\iint_D f\,\mathrm{d}S=\int_0^4\mathrm{d}y\int_{y/2}^{\sqrt y}f\,\mathrm{d}x .$$
+    <p><b>Частая ошибка:</b> написать $y\in[0,2]$, «потому что $x\in[0,2]$». Пределы по $y$ — это <b>другая</b> тень,
+    её надо смотреть по рисунку: максимум $y$ — в вершине $(2,4)$, то есть $4$.</p>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">задача 2</span>
+    <div>
+      <div class="task__title">Изменить порядок интегрирования</div>
+      <div class="task__src">Тема 2</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>$\displaystyle\int_0^1\mathrm{d}y\int_{0}^{\sqrt{1-y^2}}f(x,y)\,\mathrm{d}x$</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Решено</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Область: $0\le y\le1$, $0\le x\le\sqrt{1-y^2}$ — это <b>четверть единичного круга</b> в первой четверти
+    (из $x=\sqrt{1-y^2}$: $x^2+y^2=1$, $x\ge0$).</p>
+    <p>Меняем: $0\le x\le1$, при фиксированном $x$: $0\le y\le\sqrt{1-x^2}$.</p>
+    $$\int_0^1\mathrm{d}y\int_0^{\sqrt{1-y^2}}f\,\mathrm{d}x=\int_0^1\mathrm{d}x\int_0^{\sqrt{1-x^2}}f\,\mathrm{d}y .$$
+    <p><b>Замечание:</b> здесь область симметрична относительно $y=x$, поэтому запись «почти та же» —
+    не путай с общим случаем.</p>
+    <div class="answer"><div class="answer__label">Ответ</div>
+      $\int_0^1\!\mathrm{d}x\!\int_0^{\sqrt{1-x^2}}\!f\,\mathrm{d}y$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">задача 3</span>
+    <div>
+      <div class="task__title">Вычислить двойной интеграл</div>
+      <div class="task__src">Тема 3</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>$\displaystyle\iint_D xy\,\mathrm{d}x\,\mathrm{d}y$, где $D$ — треугольник с вершинами $(0,0),(1,0),(1,1)$.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Решено</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Область: $0\le x\le1$, $0\le y\le x$.</p>
+    $$\iint_D xy\,\mathrm{d}S=\int_0^1\mathrm{d}x\int_0^x xy\,\mathrm{d}y=\int_0^x x\cdot\frac{y^2}{2}\Big|_0^x\mathrm{d}x
+    =\int_0^1\frac{x^3}{2}\mathrm{d}x=\frac{1}{2}\cdot\frac14=\frac18 .$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac18$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">задача 4</span>
+    <div>
+      <div class="task__title">Полярные координаты</div>
+      <div class="task__src">Тема 4</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Найти $\displaystyle\iint_D\sqrt{x^2+y^2}\,\mathrm{d}S$, где $D:\ x^2+y^2\le 2x$.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Решено</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Область: круг радиуса 1 с центром $(1,0)$: $r\le2\cos\varphi$, $-\frac\pi2\le\varphi\le\frac\pi2$.
+    Функция $\sqrt{x^2+y^2}=r$, значит подынтегральное выражение $r\cdot r=r^2$.</p>
+    $$I=\int_{-\pi/2}^{\pi/2}\mathrm{d}\varphi\int_0^{2\cos\varphi}r^2\,\mathrm{d}r
+    =\frac83\int_{-\pi/2}^{\pi/2}\cos^3\varphi\,\mathrm{d}\varphi=\frac83\cdot\frac43=\frac{32}{9}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{32}{9}$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="2">задача 5</span>
+    <div>
+      <div class="task__title">Тройной интеграл</div>
+      <div class="task__src">Тема 5</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>Вычислить $\displaystyle\iiint_V z\,\mathrm{d}V$, где $V$ — тело $x^2+y^2\le z\le 1$.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Решено</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p>Внутри конуса? Нет: $z\ge x^2+y^2$ — это «чаша» параболоида $z=r^2$ до плоскости $z=1$, проекция $r\le1$.</p>
+    $$I=\int_0^{2\pi}\mathrm{d}\varphi\int_0^1 r\,\mathrm{d}r\int_{r^2}^{1}z\,\mathrm{d}z
+    =2\pi\int_0^1 r\cdot\frac{1-r^4}{2}\,\mathrm{d}r=\pi\int_0^1(r-r^5)\mathrm{d}r=\pi\left(\frac12-\frac16\right)=\frac{\pi}{3}.$$
+    <div class="answer"><div class="answer__label">Ответ</div> $\dfrac{\pi}{3}$</div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="task__head">
+    <span class="task__lvl" data-l="3">задача 6</span>
+    <div>
+      <div class="task__title">Криволинейный интеграл</div>
+      <div class="task__src">Тема 6</div>
+    </div>
+  </div>
+  <div class="task__body">
+    <p>(а) Найти $\displaystyle\int_L(x+y)\,\mathrm{d}s$ по контуру квадрата $0\le x\le1,\ 0\le y\le1$ (вся граница).</p>
+    <p>(б) Найти $\displaystyle\oint_L 2xy\,\mathrm{d}x+x^2\,\mathrm{d}y$ по этой же границе против часовой стрелки.</p>
+  </div>
+  <div class="task__actions">
+    <button class="btn btn--primary" data-act="solve" aria-expanded="false">Показать решение</button>
+    <button class="btn btn--ghost" data-act="done">Решено</button>
+  </div>
+  <div class="solution">
+    <div class="solution__label">Решение</div>
+    <p><b>(а)</b> Четыре стороны; на каждой $\mathrm{d}s$ равен $\mathrm{d}x$ или $\mathrm{d}y$.</p>
+    <p>Низ ($y=0$, $x:0\to1$): $\int_0^1x\,\mathrm{d}x=\frac12$.
+    Право ($x=1$, $y:0\to1$): $\int_0^1(1+y)\mathrm{d}y=\frac32$.
+    Верх ($y=1$, $x:1\to0$ — но для I рода направление не важно): $\int_0^1(x+1)\mathrm{d}x=\frac32$.
+    Лево ($x=0$): $\int_0^1y\,\mathrm{d}y=\frac12$.</p>
+    <p>Сумма: $\frac12+\frac32+\frac32+\frac12=4$. (Проверка: $\oint(x+y)\mathrm{d}s$ по квадрату;
+    по симметрии $\oint x\,\mathrm{d}s=\oint y\,\mathrm{d}s=2$, сумма 4 ✓.)</p>
+    <p><b>(б)</b> Формула Грина: $P=2xy$, $Q=x^2$; $\frac{\partial Q}{\partial x}=2x$, $\frac{\partial P}{\partial y}=2x$,
+    разность 0. Значит интеграл по замкнутому контуру равен 0. И правда: $2xy\,\mathrm{d}x+x^2\mathrm{d}y=\mathrm{d}(x^2y)$ —
+    полный дифференциал.</p>
+    <div class="answer"><div class="answer__label">Ответ</div> (а) $4$; (б) $0$</div>
+  </div>
+</div>
+
+<div class="note">
+  <div class="note__t">Как оценивать себя</div>
+  <div class="table-wrap" style="margin-bottom:0">
+  <table>
+  <thead><tr><th>Решено</th><th>Что делать</th></tr></thead>
+  <tbody>
+  <tr><td>6/6 без подсказок</td><td>ты готов; повтори шпаргалку за час до контрольной</td></tr>
+  <tr><td>4–5</td><td>вернись в темы, где ошибся, прорешай ещё 3 задачи оттуда</td></tr>
+  <tr><td>2–3</td><td>начни заново с темы 1: почти все ошибки растут из пределов</td></tr>
+  <tr><td>0–1</td><td>пока не поздно — темы 1–2 и 4 (это 80 % баллов), остальное по остаточному принципу</td></tr>
+  </tbody>
+  </table>
+  </div>
+</div>
+
+<script>
+(function(){
+  var clock=document.getElementById('clock'),start=document.getElementById('startBtn'),reset=document.getElementById('resetBtn');
+  if(!clock) return;
+  var total=90*60,left=total,timer=null;
+  function paint(){var m=Math.floor(left/60),s=left%60;clock.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    clock.style.color = left<300 ? '#fb7185' : '#ffb454';}
+  start.addEventListener('click',function(){
+    if(timer) return;
+    start.textContent='Идёт…';
+    timer=setInterval(function(){left--;if(left<=0){clearInterval(timer);timer=null;left=0;start.textContent='Время!';}
+      paint();},1000);
+  });
+  reset.addEventListener('click',function(){clearInterval(timer);timer=null;left=total;paint();start.textContent='Старт';});
+  paint();
+})();
+</script>
+
+
+      <div class="pagenav">
+        <a class="prev" href="../cheatsheet.html"><span>← Назад</span><b>Шпаргалка целиком</b></a>
+        <span></span>
+      </div>
+  </div></main>
+</div>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1c2736;border:1px solid #2e3d54;color:#e8eef7;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.45)"></div>
+<style>#toast.show{opacity:1!important;transform:translateX(-50%) translateY(0)!important}</style>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

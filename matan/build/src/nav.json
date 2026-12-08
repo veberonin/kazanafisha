@@ -1,0 +1,80 @@
+[
+  {
+    "group": "Старт",
+    "id": "home",
+    "file": "index.html",
+    "title": "План подготовки",
+    "icon": "⌂",
+    "desc": "Что учить и в каком порядке"
+  },
+  {
+    "group": "Темы контрольной",
+    "id": "t1",
+    "num": "1",
+    "file": "pages/1-granicy.html",
+    "title": "Границы двойного интеграла",
+    "desc": "Как из области D получить пределы интегрирования",
+    "scripts": "<script src=\"{{P}}assets/js/plot.js\"></script>\n<script src=\"{{P}}assets/js/widgets.js\"></script>"
+  },
+  {
+    "group": "Темы контрольной",
+    "id": "t2",
+    "num": "2",
+    "file": "pages/2-poryadok.html",
+    "title": "Смена порядка интегрирования",
+    "desc": "dx dy ⇄ dy dx без ошибок",
+    "scripts": "<script src=\"{{P}}assets/js/plot.js\"></script>\n<script src=\"{{P}}assets/js/widgets.js\"></script>"
+  },
+  {
+    "group": "Темы контрольной",
+    "id": "t3",
+    "num": "3",
+    "file": "pages/3-deskart.html",
+    "title": "Двойной интеграл: вычисление",
+    "desc": "Декартовы координаты, площадь, объём, свойства",
+    "scripts": "<script src=\"{{P}}assets/js/plot.js\"></script>\n<script src=\"{{P}}assets/js/widgets.js\"></script>"
+  },
+  {
+    "group": "Темы контрольной",
+    "id": "t4",
+    "num": "4",
+    "file": "pages/4-polyarnye.html",
+    "title": "Полярные координаты",
+    "desc": "Якобиан r, круги, кардиоиды, лемнискаты",
+    "scripts": "<script src=\"{{P}}assets/js/plot.js\"></script>\n<script src=\"{{P}}assets/js/widgets.js\"></script>"
+  },
+  {
+    "group": "Темы контрольной",
+    "id": "t5",
+    "num": "5",
+    "file": "pages/5-trojnoj.html",
+    "title": "Тройной интеграл",
+    "desc": "Пределы, цилиндрические и сферические координаты",
+    "scripts": "<script src=\"{{P}}assets/js/plot.js\"></script>\n<script src=\"{{P}}assets/js/widgets.js\"></script>"
+  },
+  {
+    "group": "Темы контрольной",
+    "id": "t6",
+    "num": "6",
+    "file": "pages/6-krivolinejnye.html",
+    "title": "Криволинейные интегралы",
+    "desc": "I род (по длине) и II род (по координатам), Грин",
+    "scripts": "<script src=\"{{P}}assets/js/plot.js\"></script>\n<script src=\"{{P}}assets/js/widgets.js\"></script>"
+  },
+  {
+    "group": "Повторение",
+    "id": "cheat",
+    "file": "cheatsheet.html",
+    "title": "Шпаргалка целиком",
+    "icon": "∑",
+    "desc": "Все формулы на 1 странице"
+  },
+  {
+    "group": "Повторение",
+    "id": "exam",
+    "file": "pages/exam.html",
+    "title": "Пробная контрольная",
+    "icon": "✓",
+    "desc": "6 задач с таймером и ответами"
+  }
+]
