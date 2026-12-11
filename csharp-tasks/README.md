@@ -26,18 +26,38 @@ csharp-tasks/
 
 ---
 
-## 0. Как запустить
+## 0. Как запустить — 3 способа (выбирай любой)
 
-Нужен установленный [.NET SDK](https://dotnet.microsoft.com/download) (8.0 или
-новее) или Visual Studio / Rider.
+### Способ 1 — Visual Studio 2022 (рекомендуется для сдачи)
+
+1. Скачайте **Visual Studio 2022 Community** (бесплатная):
+   <https://visualstudio.microsoft.com/ru/downloads/>.
+   При установке отметьте рабочую нагрузку
+   **«Разработка классических приложений .NET»** (.NET desktop development).
+2. Скачайте файлы с GitHub: на странице репозитория зелёная кнопка
+   **Code → Download ZIP**, распакуйте архив в любую папку.
+3. Откройте Visual Studio: **Файл → Открыть → Проект/решение...**
+   и выберите файл **`csharp-tasks/CsharpTasks.sln`**.
+4. В окне «Обозреватель решений» справа щёлкните правой кнопкой по проекту
+   **Task1** (или **Task2**) → **Задать как стартовый проект**
+   (*Set as Startup Project*).
+5. Нажмите **F5** (или зелёную стрелку «Запуск») — откроется консоль с меню.
+
+### Способ 2 — командная строка
+
+Нужен [.NET SDK 8+](https://dotnet.microsoft.com/download) (при установке
+Visual Studio он уже есть). В терминале из папки `csharp-tasks`:
 
 ```bash
-cd csharp-tasks
 dotnet run --project Task1    # Задание 1
 dotnet run --project Task2    # Задание 2
 ```
 
-Либо просто откройте папку в Visual Studio и нажмите F5.
+### Способ 3 — онлайн, вообще ничего ставить не надо
+
+Откройте <https://dotnetfiddle.net>, удалите код в левой панели, вставьте
+целиком содержимое `Task1/Program.cs` (или `Task2/Program.cs`) и нажмите
+**Run**. Минус: для сдачи всё равно лучше показать запуск в Visual Studio.
 
 ---
 
